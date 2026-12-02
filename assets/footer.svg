@@ -1,0 +1,14 @@
+<svg width="900" height="132" viewBox="0 0 900 132" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="fGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="896" height="128" rx="16" fill="#0D1322" stroke="#1E293B" stroke-width="1.5"/>
+  <line x1="120" y1="20" x2="780" y2="20" stroke="url(#fGrad)" stroke-width="1.5"/>
+  <text x="450" y="64" text-anchor="middle" fill="#F1F5F9" font-family="'Segoe UI', Georgia, serif" font-size="16" font-style="italic">“Make it work, make it right, make it fast.”</text>
+  <text x="450" y="92" text-anchor="middle" fill="#38BDF8" font-family="Consolas, monospace" font-size="12" font-weight="700">— Kent Beck</text>
+  <text x="450" y="116" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10">Built with custom animated SVGs &amp; Python • Auto-updated daily</text>
+</svg>

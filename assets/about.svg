@@ -1,0 +1,49 @@
+<svg width="900" height="260" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="abtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1020"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="896" height="256" rx="18" fill="url(#abtGrad)" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Section Title -->
+  <text x="42" y="48" fill="#38BDF8" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="800" letter-spacing="1.5">ABOUT ME</text>
+  <line x1="42" y1="60" x2="240" y2="60" stroke="url(#lineGrad)" stroke-width="2"/>
+
+  <!-- Bio -->
+  <text x="42" y="92" fill="#F1F5F9" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">End-to-end builder comfortable across the entire stack — from</text>
+  <text x="42" y="114" fill="#F1F5F9" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">React interfaces &amp; FastAPI backends to live ML &amp; Vision pipelines.</text>
+
+  <rect x="42" y="138" width="130" height="30" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="107.0" y="157" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">B.E. Final Year</text>
+<rect x="184" y="138" width="146" height="30" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="257.0" y="157" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">FastAPI &amp; Django</text>
+<rect x="342" y="138" width="118" height="30" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="401.0" y="157" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">React &amp; Vite</text>
+<rect x="472" y="138" width="134" height="30" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45"/><text x="539.0" y="157" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">Applied AI / CV</text>
+
+  <!-- Motto -->
+  <text x="42" y="212" fill="#38BDF8" font-family="Consolas, monospace" font-size="13" font-style="italic" font-weight="700">“Don&#x27;t just train models. Ship them live.”</text>
+
+  
+    <!-- Animated Cyber Terminal HUD (Auto-switches to your photo if you add assets/photo.jpg) -->
+    <rect x="646" y="44" width="214" height="180" rx="14" fill="#050914" stroke="#38BDF8" stroke-opacity="0.5" stroke-width="1.3"/>
+    <circle cx="664" cy="61" r="4" fill="#EF4444"/>
+    <circle cx="678" cy="61" r="4" fill="#F59E0B"/>
+    <circle cx="692" cy="61" r="4" fill="#10B981"/>
+    <text x="710" y="65" fill="#94A3B8" font-family="Consolas, monospace" font-size="10">nexra-core.sh</text>
+    <line x1="646" y1="74" x2="860" y2="74" stroke="#1E293B" stroke-width="1"/>
+    <text x="660" y="98" fill="#38BDF8" font-family="Consolas, monospace" font-size="11">$ whoami</text>
+    <text x="660" y="116" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11">&gt; sarthak_poojary</text>
+    <text x="660" y="138" fill="#38BDF8" font-family="Consolas, monospace" font-size="11">$ status --live</text>
+    <text x="660" y="156" fill="#10B981" font-family="Consolas, monospace" font-size="11">&gt; NEXRA: DEPLOYED</text>
+    <text x="660" y="174" fill="#10B981" font-family="Consolas, monospace" font-size="11">&gt; NutriTrack: LIVE</text>
+    <text x="660" y="196" fill="#8B5CF6" font-family="Consolas, monospace" font-size="11">$ building next...</text>
+    <rect x="782" y="186" width="7" height="13" fill="#38BDF8">
+      <animate attributeName="opacity" values="1;0;1" dur="0.9s" repeatCount="indefinite"/>
+    </rect>
+</svg>

@@ -1,0 +1,33 @@
+<svg width="440" height="176" viewBox="0 0 440 176" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="pGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1629"/>
+      <stop offset="100%" stop-color="#070B14"/>
+    </linearGradient>
+    <linearGradient id="topBar1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="436" height="172" rx="16" fill="url(#pGrad1)" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.3"/>
+  <rect x="24" y="2" width="120" height="3" rx="1.5" fill="url(#topBar1)"/>
+
+  <!-- Title -->
+  <text x="24" y="38" fill="#F1F5F9" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800">NutriTrack</text>
+
+  <!-- Description -->
+  <text x="24" y="62" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Full-stack daily macro &amp; nutrition tracker built</text>
+  <text x="24" y="80" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">for fast meal logging and body recomposition.</text>
+
+  <!-- Tech Tags -->
+  <rect x="24" y="96" width="58" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="53.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text><rect x="90" y="96" width="74" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="127.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Tailwind</text><rect x="172" y="96" width="60" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="202.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Vercel</text>
+
+  <!-- Bottom Bar -->
+  <circle cx="30" cy="147" r="5" fill="#FACC15"/>
+  <text x="42" y="151" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">JavaScript</text>
+
+  <rect x="296" y="133" width="120" height="28" rx="14" fill="#06251D" stroke="#10B981" stroke-opacity="0.65"/>
+  <circle cx="310" cy="147" r="4" fill="#10B981"><animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite"/></circle>
+  <text x="362.0" y="151" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="10.5" font-weight="700">LIVE DEMO →</text>
+</svg>
