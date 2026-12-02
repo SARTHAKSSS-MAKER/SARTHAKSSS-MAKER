@@ -1,65 +1,74 @@
 <div align="center">
-  <img src="./assets/hero.svg" width="100%" alt="Sarthak Poojary — Full-Stack & AI Engineer" />
-</div>
 
-<br/>
+<!-- HERO BANNER -->
+<img src="assets/hero.svg?v=2" width="100%" alt="Sarthak Poojary — Full-Stack & Applied AI Engineer" />
 
-<div align="center">
-  <img src="./assets/about.svg" width="100%" alt="About Sarthak Poojary" />
-</div>
+<br/><br/>
 
-<br/>
-
-<div align="center">
-  <h3>🚀 FEATURED SHIPPED SYSTEMS</h3>
-  <p>
-    <a href="https://nexra-seven.vercel.app">
-      <img src="./assets/project-1.svg" width="49%" alt="NEXRA Fraud Detection" />
-    </a>
-    <a href="https://nutri-track-green-sigma.vercel.app">
-      <img src="./assets/project-2.svg" width="49%" alt="NutriTrack" />
-    </a>
-  </p>
-  <p>
-    <a href="https://github.com/sarthaksss-maker?tab=repositories">
-      <img src="./assets/project-3.svg" width="49%" alt="AI Resume Analyzer" />
-    </a>
-    <a href="https://github.com/sarthaksss-maker?tab=repositories">
-      <img src="./assets/project-4.svg" width="49%" alt="Warehouse Damage Detection" />
-    </a>
-  </p>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="./assets/tech-stack.svg" width="100%" alt="Tech Stack Marquee" />
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="./assets/stats-dashboard.svg" width="100%" alt="Live GitHub Telemetry & Dev Card" />
-</div>
-
-<br/>
-
-<div align="center">
-  <a href="YOUR_LINKEDIN_URL">
-    <img src="https://img.shields.io/badge/LINKEDIN-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" />
+<!-- QUICK LINKS (Swap YOUR_LINKEDIN_URL and YOUR_NEXRA_VERCEL_URL) -->
+<p>
+  <a href="https://nutri-track-green-sigma.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/NutriTrack-Live_App-0A0F1A?style=for-the-badge&logo=vercel&logoColor=BAE6FD&labelColor=05070D" alt="NutriTrack Live" />
   </a>
-  &nbsp;
-  <a href="mailto:YOUR_EMAIL">
-    <img src="https://img.shields.io/badge/EMAIL_ME-EA4335?style=for-the-badge&logo=gmail&logoColor=white" />
+  <a href="https://github.com/SARTHAKSSS-MAKER?tab=repositories" target="_blank">
+    <img src="https://img.shields.io/badge/NEXRA-AI_Fraud_Engine-0A0F1A?style=for-the-badge&logo=fastapi&logoColor=38BDF8&labelColor=05070D" alt="NEXRA" />
   </a>
-  &nbsp;
-  <a href="https://nexra-seven.vercel.app">
-    <img src="https://img.shields.io/badge/TRY_NEXRA_LIVE-10B981?style=for-the-badge&logo=vercel&logoColor=white" />
+  <a href="https://linkedin.com/in/YOUR_LINKEDIN_URL" target="_blank">
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-0A0F1A?style=for-the-badge&logo=linkedin&logoColor=F8FAFC&labelColor=05070D" alt="LinkedIn" />
   </a>
-</div>
+  <a href="mailto:sarthakpoojary2005@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Contact-0A0F1A?style=for-the-badge&logo=gmail&logoColor=BAE6FD&labelColor=05070D" alt="Email" />
+  </a>
+</p>
 
 <br/>
 
-<div align="center">
-  <img src="./assets/footer.svg" width="100%" alt="Daily Engineering Quote" />
+<!-- ABOUT ME + GLASS SHUTTER REAL PHOTO -->
+<img src="assets/about.svg?v=2" width="100%" alt="About Sarthak Poojary" />
+
+<br/><br/>
+
+<!-- FEATURED PROJECTS (2x2 CLICKABLE DIAMOND CARDS) -->
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/SARTHAKSSS-MAKER?tab=repositories" target="_blank">
+        <img src="assets/project-1.svg?v=2" width="100%" alt="NEXRA — AI Fraud Detection" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://nutri-track-green-sigma.vercel.app" target="_blank">
+        <img src="assets/project-2.svg?v=2" width="100%" alt="NutriTrack — AI Nutrition Engine" />
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <a href="https://github.com/SARTHAKSSS-MAKER?tab=repositories" target="_blank">
+        <img src="assets/project-3.svg?v=2" width="100%" alt="AI Resume Analyzer" />
+      </a>
+    </td>
+    <td width="50%" align="center">
+      <a href="https://github.com/SARTHAKSSS-MAKER?tab=repositories" target="_blank">
+        <img src="assets/project-4.svg?v=2" width="100%" alt="Warehouse Damage Detection" />
+      </a>
+    </td>
+  </tr>
+</table>
+
+<br/>
+
+<!-- ANIMATED DIAMOND HONEYCOMB TECH STACK -->
+<img src="assets/tech-stack.svg?v=2" width="100%" alt="Tech Stack Matrix" />
+
+<br/><br/>
+
+<!-- DIAMOND FUT CARTOON CARD + LIVE GITHUB TELEMETRY -->
+<img src="assets/stats-dashboard.svg?v=2" width="100%" alt="GitHub Stats & Diamond Player Card" />
+
+<br/><br/>
+
+<!-- DAILY QUOTE FOOTER -->
+<img src="assets/footer.svg?v=2" width="100%" alt="Builder Quote" />
+
 </div>
