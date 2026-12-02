@@ -1,33 +1,29 @@
 <svg width="440" height="176" viewBox="0 0 440 176" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="pGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1629"/>
-      <stop offset="100%" stop-color="#070B14"/>
+    <linearGradient id="pBg3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1525"/>
+      <stop offset="100%" stop-color="#060912"/>
     </linearGradient>
-    <linearGradient id="topBar3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#8B5CF6"/>
+    <linearGradient id="pMetal3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#94A3B8"/>
+      <stop offset="50%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
     </linearGradient>
   </defs>
 
-  <rect x="2" y="2" width="436" height="172" rx="16" fill="url(#pGrad3)" stroke="#38BDF8" stroke-opacity="0.3" stroke-width="1.3"/>
-  <rect x="24" y="2" width="120" height="3" rx="1.5" fill="url(#topBar3)"/>
+  <rect x="2" y="2" width="436" height="172" rx="16" fill="url(#pBg3)" stroke="#BAE6FD" stroke-opacity="0.32" stroke-width="1.3"/>
+  <rect x="24" y="2" width="136" height="3" rx="1.5" fill="url(#pMetal3)"/>
 
-  <!-- Title -->
-  <text x="24" y="38" fill="#F1F5F9" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800">Warehouse Damage Detection</text>
+  <text x="24" y="38" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="800">Warehouse Damage Detection</text>
+  <text x="24" y="62" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Conveyor-belt computer vision pipeline detecting</text>
+  <text x="24" y="80" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">and classifying damaged packages from video feeds.</text>
 
-  <!-- Description -->
-  <text x="24" y="62" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Real-time conveyor-belt computer vision system</text>
-  <text x="24" y="80" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">classifying damaged packages from video feeds.</text>
+  <rect x="24" y="96" width="60" height="24" rx="6" fill="#0B1324" stroke="#1E293B"/><text x="54.0" y="112" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="10.5" font-weight="600">YOLOv8</text><rect x="92" y="96" width="60" height="24" rx="6" fill="#0B1324" stroke="#1E293B"/><text x="122.0" y="112" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="10.5" font-weight="600">OpenCV</text><rect x="160" y="96" width="67" height="24" rx="6" fill="#0B1324" stroke="#1E293B"/><text x="193.5" y="112" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="10.5" font-weight="600">FastAPI</text><rect x="235" y="96" width="58" height="24" rx="6" fill="#0B1324" stroke="#1E293B"/><text x="264.0" y="112" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text>
 
-  <!-- Tech Tags -->
-  <rect x="24" y="96" width="60" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="54.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">YOLOv8</text><rect x="92" y="96" width="60" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="122.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">OpenCV</text><rect x="160" y="96" width="67" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="193.5" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">FastAPI</text><rect x="235" y="96" width="58" height="24" rx="6" fill="#0B1325" stroke="#1E293B"/><text x="264.0" y="112" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text>
+  <circle cx="30" cy="147" r="4.8" fill="#38BDF8"/>
+  <text x="42" y="151" fill="#CBD5E1" font-family="Consolas, monospace" font-size="11.5" font-weight="600">Python</text>
 
-  <!-- Bottom Bar -->
-  <circle cx="30" cy="147" r="5" fill="#38BDF8"/>
-  <text x="42" y="151" fill="#F1F5F9" font-family="Consolas, monospace" font-size="11.5" font-weight="600">Python</text>
-
-  <rect x="280" y="133" width="136" height="28" rx="14" fill="#1E1238" stroke="#8B5CF6" stroke-opacity="0.65"/>
-  <circle cx="294" cy="147" r="3.5" fill="#8B5CF6"/>
-  <text x="354.0" y="151" text-anchor="middle" fill="#F1F5F9" font-family="Consolas, monospace" font-size="10.5" font-weight="700">COMPUTER VISION →</text>
+  <rect x="280" y="133" width="136" height="28" rx="14" fill="#0D1B2E" stroke="#BAE6FD" stroke-opacity="0.7"/>
+  <polygon points="294,143 298,147 294,151 290,147" fill="#BAE6FD"/>
+  <text x="354.0" y="151" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="700">COMPUTER VISION →</text>
 </svg>
