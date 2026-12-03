@@ -1,79 +1,146 @@
-<svg width="900" height="252" viewBox="0 0 900 252" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="256" viewBox="0 0 900 256" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#03050A"/>
-      <stop offset="50%" stop-color="#0B1324"/>
-      <stop offset="100%" stop-color="#04070E"/>
+      <stop offset="0%" stop-color="#020409"/>
+      <stop offset="50%" stop-color="#0A1428"/>
+      <stop offset="100%" stop-color="#03060E"/>
     </linearGradient>
-    <radialGradient id="diamondSpot" cx="50%" cy="32%" r="60%">
-      <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.22"/>
-      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.09"/>
-      <stop offset="100%" stop-color="#05070D" stop-opacity="0"/>
+
+    <radialGradient id="diamondCore" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
+      <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.13"/>
+      <stop offset="68%" stop-color="#A78BFA" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#020409" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="diamondMetal" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#94A3B8"/>
-      <stop offset="25%" stop-color="#F8FAFC"/>
-      <stop offset="50%" stop-color="#BAE6FD"/>
-      <stop offset="75%" stop-color="#FFFFFF"/>
-      <stop offset="100%" stop-color="#94A3B8"/>
+
+    <linearGradient id="gemFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.45"/>
     </linearGradient>
-    <linearGradient id="prismSweep" x1="0%" y1="0%" x2="100%" y2="20%">
+
+    <!-- ANIMATED COLOR-CHANGING PRISMATIC DIAMOND NAME GRADIENT -->
+    <linearGradient id="prismNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#38BDF8;#C084FC;#F472B6;#FDE68A;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="28%" stop-color="#BAE6FD">
+        <animate attributeName="stop-color" values="#BAE6FD;#FFFFFF;#38BDF8;#C084FC;#F472B6;#BAE6FD" dur="6.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="55%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#E879F9;#FFFFFF;#38BDF8;#FFFFFF;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="80%" stop-color="#7DD3FC">
+        <animate attributeName="stop-color" values="#7DD3FC;#F472B6;#FDE68A;#FFFFFF;#38BDF8;#7DD3FC" dur="6.5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#C084FC;#38BDF8;#FFFFFF;#F472B6;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <!-- RAZOR-SHARP WHITE SHINE SWEEP ACROSS THE NAME -->
+    <linearGradient id="nameShineOverlay" x1="-30%" y1="0%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="45%" stop-color="#E0F2FE" stop-opacity="0.06"/>
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="55%" stop-color="#BAE6FD" stop-opacity="0.06"/>
+      <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <animate attributeName="x1" values="-40%;110%" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-10%;140%" dur="3.1s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <!-- ANIMATED DIAMOND FRAME BORDER -->
+    <linearGradient id="diamondRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#7DD3FC;#E879F9;#FFFFFF" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#BAE6FD">
+        <animate attributeName="stop-color" values="#BAE6FD;#FFFFFF;#38BDF8;#BAE6FD" dur="5s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#C084FC;#BAE6FD;#FFFFFF" dur="5s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="prismBeam" x1="0%" y1="0%" x2="100%" y2="15%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="40%" stop-color="#7DD3FC" stop-opacity="0.10"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#E879F9" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <pattern id="facetGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 22 0 L 44 22 L 22 44 L 0 22 Z" fill="none" stroke="#E0F2FE" stroke-opacity="0.045" stroke-width="1"/>
+
+    <filter id="nameGlow" x="-15%" y="-35%" width="130%" height="170%">
+      <feGaussianBlur stdDeviation="5.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="diamondMesh" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 48 24 L 24 48 L 0 24 Z" fill="none" stroke="#E0F2FE" stroke-opacity="0.06" stroke-width="0.9"/>
     </pattern>
-    <clipPath id="heroClip">
-      <rect x="2" y="2" width="896" height="248" rx="18"/>
+
+    <!-- Chamfered Diamond-Cut Outer Shape -->
+    <clipPath id="heroChamfer">
+      <polygon points="28,3 872,3 897,28 897,228 872,253 28,253 3,228 3,28"/>
     </clipPath>
   </defs>
 
-  <g clip-path="url(#heroClip)">
-    <rect width="900" height="252" fill="url(#heroBg)"/>
-    <rect width="900" height="252" fill="url(#facetGrid)"/>
-    <rect width="900" height="252" fill="url(#diamondSpot)"/>
+  <g clip-path="url(#heroChamfer)">
+    <rect width="900" height="256" fill="url(#heroBg)"/>
+    <rect width="900" height="256" fill="url(#diamondMesh)"/>
+    <rect width="900" height="256" fill="url(#diamondCore)"/>
+    
+    <!-- Left Diamond Crystal Facets -->
+    <polygon points="0,0 185,0 92,88 0,130" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
+    <polygon points="0,0 92,88 0,58" fill="#FFFFFF" fill-opacity="0.09"/>
+    <polygon points="185,0 265,0 165,64 92,88" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
+    <polygon points="0,130 92,88 128,176 0,256" fill="#C084FC" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
+    <polygon points="0,256 128,176 238,256" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
 
-    <!-- Diagonal Diamond Light Sweep -->
-    <polygon points="-240,0 -40,0 -120,252 -320,252" fill="url(#prismSweep)">
-      <animateTransform attributeName="transform" type="translate" values="0,0; 1380,0" dur="5.2s" repeatCount="indefinite"/>
+    <!-- Right Diamond Crystal Facets -->
+    <polygon points="900,0 715,0 808,88 900,130" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
+    <polygon points="900,0 808,88 900,58" fill="#FFFFFF" fill-opacity="0.09"/>
+    <polygon points="715,0 635,0 735,64 808,88" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
+    <polygon points="900,130 808,88 772,176 900,256" fill="#F472B6" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
+    <polygon points="900,256 772,176 662,256" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
+    
+
+    <!-- Sweeping Prismatic Light Beam -->
+    <polygon points="-240,0 -30,0 -130,256 -340,256" fill="url(#prismBeam)">
+      <animateTransform attributeName="transform" type="translate" values="0,0; 1420,0" dur="4.4s" repeatCount="indefinite"/>
     </polygon>
 
-    <polygon points="88,49 89.96,54.04 95,56 89.96,57.96 88,63 86.04,57.96 81,56 86.04,54.04" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" begin="0s" repeatCount="indefinite"/></polygon>
-    <polygon points="195,193 196.4,196.6 200,198 196.4,199.4 195,203 193.6,199.4 190,198 193.6,196.6" fill="#BAE6FD" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.6s" begin="0.7s" repeatCount="indefinite"/></polygon>
-    <polygon points="280,39.5 281.26,42.74 284.5,44 281.26,45.26 280,48.5 278.74,45.26 275.5,44 278.74,42.74" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.1s" begin="1.2s" repeatCount="indefinite"/></polygon>
-    <polygon points="635,42.5 636.54,46.46 640.5,48 636.54,49.54 635,53.5 633.46,49.54 629.5,48 633.46,46.46" fill="#BAE6FD" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="2.9s" begin="0.4s" repeatCount="indefinite"/></polygon>
-    <polygon points="804,54.5 806.1,59.9 811.5,62 806.1,64.1 804,69.5 801.9,64.1 796.5,62 801.9,59.9" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.3s" begin="0.9s" repeatCount="indefinite"/></polygon>
-    <polygon points="760,191 761.4,194.6 765,196 761.4,197.4 760,201 758.6,197.4 755,196 758.6,194.6" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.8s" begin="1.5s" repeatCount="indefinite"/></polygon>
-    <polygon points="128,128 129.12,130.88 132,132 129.12,133.12 128,136 126.88,133.12 124,132 126.88,130.88" fill="#7DD3FC" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="4.0s" begin="1.8s" repeatCount="indefinite"/></polygon>
-    <polygon points="840,135.5 841.26,138.74 844.5,140 841.26,141.26 840,144.5 838.74,141.26 835.5,140 838.74,138.74" fill="#7DD3FC" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" begin="0.3s" repeatCount="indefinite"/></polygon>
+    <g opacity="0.9"><circle cx="74" cy="52" r="4.2" fill="#38BDF8" opacity="0.35"/><polygon points="68.6,46.6 74,49.84 79.4,46.6 76.16,52 79.4,57.4 74,54.16 68.6,57.4 71.84,52" fill="#E0F2FE" opacity="0.55"/><polygon points="74,40 76.16,49.84 86,52 76.16,54.16 74,64 71.84,54.16 62,52 71.84,49.84" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.4s" begin="0s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="172" cy="206" r="3.1" fill="#38BDF8" opacity="0.35"/><polygon points="167.95,201.95 172,204.38 176.05,201.95 173.62,206 176.05,210.05 172,207.62 167.95,210.05 170.38,206" fill="#E0F2FE" opacity="0.55"/><polygon points="172,197 173.62,204.38 181,206 173.62,207.62 172,215 170.38,207.62 163,206 170.38,204.38" fill="#BAE6FD"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.1s" begin="0.6s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="288" cy="42" r="2.8" fill="#38BDF8" opacity="0.35"/><polygon points="284.4,38.4 288,40.56 291.6,38.4 289.44,42 291.6,45.6 288,43.44 284.4,45.6 286.56,42" fill="#E0F2FE" opacity="0.55"/><polygon points="288,34 289.44,40.56 296,42 289.44,43.44 288,50 286.56,43.44 280,42 286.56,40.56" fill="#E0F2FE"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.7s" begin="1.1s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="616" cy="44" r="3.0" fill="#38BDF8" opacity="0.35"/><polygon points="612.175,40.175 616,42.47 619.825,40.175 617.53,44 619.825,47.825 616,45.53 612.175,47.825 614.47,44" fill="#E0F2FE" opacity="0.55"/><polygon points="616,35.5 617.53,42.47 624.5,44 617.53,45.53 616,52.5 614.47,45.53 607.5,44 614.47,42.47" fill="#F5D0FE"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.9s" begin="0.3s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="824" cy="56" r="4.5" fill="#38BDF8" opacity="0.35"/><polygon points="818.15,50.15 824,53.66 829.85,50.15 826.34,56 829.85,61.85 824,58.34 818.15,61.85 821.66,56" fill="#E0F2FE" opacity="0.55"/><polygon points="824,43 826.34,53.66 837,56 826.34,58.34 824,69 821.66,58.34 811,56 821.66,53.66" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.6s" begin="0.8s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="746" cy="206" r="3.1" fill="#38BDF8" opacity="0.35"/><polygon points="741.95,201.95 746,204.38 750.05,201.95 747.62,206 750.05,210.05 746,207.62 741.95,210.05 744.38,206" fill="#E0F2FE" opacity="0.55"/><polygon points="746,197 747.62,204.38 755,206 747.62,207.62 746,215 744.38,207.62 737,206 744.38,204.38" fill="#BAE6FD"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.4s" begin="1.4s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="118" cy="140" r="2.4" fill="#38BDF8" opacity="0.35"/><polygon points="114.85,136.85 118,138.74 121.15,136.85 119.26,140 121.15,143.15 118,141.26 114.85,143.15 116.74,140" fill="#E0F2FE" opacity="0.55"/><polygon points="118,133 119.26,138.74 125,140 119.26,141.26 118,147 116.74,141.26 111,140 116.74,138.74" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" begin="1.7s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="790" cy="144" r="2.6" fill="#38BDF8" opacity="0.35"/><polygon points="786.625,140.625 790,142.65 793.375,140.625 791.35,144 793.375,147.375 790,145.35 786.625,147.375 788.65,144" fill="#E0F2FE" opacity="0.55"/><polygon points="790,136.5 791.35,142.65 797.5,144 791.35,145.35 790,151.5 788.65,145.35 782.5,144 788.65,142.65" fill="#E0F2FE"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" begin="0.2s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="450" cy="158" r="2.8" fill="#38BDF8" opacity="0.35"/><polygon points="446.4,154.4 450,156.56 453.6,154.4 451.44,158 453.6,161.6 450,159.44 446.4,161.6 448.56,158" fill="#E0F2FE" opacity="0.55"/><polygon points="450,150 451.44,156.56 458,158 451.44,159.44 450,166 448.56,159.44 442,158 448.56,156.56" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.2s" begin="0.5s" repeatCount="indefinite"/></g>
 
-    <!-- Diamond Corner Brackets -->
-    <path d="M 22 46 L 22 22 L 46 22" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-opacity="0.85"/>
-    <path d="M 854 22 L 878 22 L 878 46" fill="none" stroke="#BAE6FD" stroke-width="2" stroke-opacity="0.85"/>
-    <path d="M 22 206 L 22 230 L 46 230" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-opacity="0.7"/>
-    <path d="M 854 230 L 878 230 L 878 206" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-opacity="0.7"/>
+    <!-- Top Cut-Diamond Emblem + Eyebrow -->
+    <g stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"><polygon points="439.8,27.2 460.2,27.2 465.3,34.0 450.0,47.6 434.7,34.0" fill="url(#gemFill)"/><polygon points="439.8,27.2 460.2,27.2 455.1,34.0 444.9,34.0" fill="#FFFFFF" fill-opacity="0.32"/><polygon points="444.9,34.0 455.1,34.0 450.0,47.6" fill="#BAE6FD" fill-opacity="0.28"/><line x1="434.7" y1="34.0" x2="465.3" y2="34.0" stroke-opacity="0.8"/><line x1="439.8" y1="27.2" x2="444.9" y2="34.0" stroke-opacity="0.8"/><line x1="460.2" y1="27.2" x2="455.1" y2="34.0" stroke-opacity="0.8"/></g>
+    <text x="450" y="68" text-anchor="middle" fill="#E0F2FE" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700" letter-spacing="3">BUILD  ◆  SHIP  ◆  SCALE</text>
 
-    <!-- Top Eyebrow -->
-    <rect x="336" y="34" width="228" height="24" rx="12" fill="#0A1120" stroke="#BAE6FD" stroke-opacity="0.45"/>
-    <text x="450" y="50" text-anchor="middle" fill="#BAE6FD" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700" letter-spacing="2.4">BUILD  •  SHIP  •  SCALE</text>
+    <!-- COLOR-CHANGING SHINY NAME (Glow Base + Prismatic Fill + Pure White Specular Sweep) -->
+    <text x="450" y="136" text-anchor="middle" fill="url(#prismNameGrad)" filter="url(#nameGlow)" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
+    <text x="450" y="136" text-anchor="middle" fill="url(#prismNameGrad)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.9" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
+    <text x="450" y="136" text-anchor="middle" fill="url(#nameShineOverlay)" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
 
-    <!-- Main Diamond Chrome Name -->
-    <text x="450" y="132" text-anchor="middle" fill="url(#diamondMetal)" font-family="'Segoe UI', system-ui, sans-serif" font-size="54" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
+    <!-- Refracted Divider Line -->
+    <line x1="170" y1="158" x2="730" y2="158" stroke="url(#diamondRim)" stroke-width="1.8" stroke-opacity="0.9"/>
 
-    <!-- Diamond Center Flare Line -->
-    <line x1="210" y1="154" x2="690" y2="154" stroke="url(#diamondMetal)" stroke-width="1.8" stroke-opacity="0.7"/>
-    <polygon points="450,148 456,154 450,160 444,154" fill="#F8FAFC"/>
-
-    <!-- Subtitle -->
-    <text x="450" y="188" text-anchor="middle" fill="#CBD5E1" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" font-weight="700" letter-spacing="3">FULL-STACK  •  APPLIED AI  •  COMPUTER VISION</text>
-
-    <!-- Username Signature -->
-    <text x="450" y="218" text-anchor="middle" fill="#94A3B8" font-family="Consolas, monospace" font-size="11" letter-spacing="2">@sarthaksss-maker</text>
+    <!-- Subtitle & Handle -->
+    <text x="450" y="192" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" font-weight="700" letter-spacing="3.2">FULL-STACK  •  APPLIED AI  •  COMPUTER VISION</text>
+    <text x="450" y="222" text-anchor="middle" fill="#E0F2FE" fill-opacity="0.8" font-family="Consolas, monospace" font-size="11" letter-spacing="2.2">@sarthaksss-maker</text>
   </g>
 
-  <rect x="2" y="2" width="896" height="248" rx="18" fill="none" stroke="url(#diamondMetal)" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Double Diamond-Bevel Outer Frame -->
+  <polygon points="28,3 872,3 897,28 897,228 872,253 28,253 3,228 3,28" fill="none" stroke="url(#diamondRim)" stroke-width="2.2"/>
+  <polygon points="34,10 866,10 890,34 890,222 866,246 34,246 10,222 10,34" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
 </svg>

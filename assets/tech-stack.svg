@@ -1,195 +1,202 @@
-<svg width="900" height="348" viewBox="0 0 900 348" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="350" viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="hexBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="100%" stop-color="#04060B"/>
+      <stop offset="0%" stop-color="#060B17"/>
+      <stop offset="50%" stop-color="#03060D"/>
+      <stop offset="100%" stop-color="#081022"/>
     </linearGradient>
-    <linearGradient id="hexFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#131E34"/>
-      <stop offset="50%" stop-color="#0B1222"/>
-      <stop offset="100%" stop-color="#070C17"/>
+    <linearGradient id="hexCrystal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E304F"/>
+      <stop offset="45%" stop-color="#0C1528"/>
+      <stop offset="100%" stop-color="#070D19"/>
     </linearGradient>
-    <linearGradient id="hexLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="hexRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.8"/>
     </linearGradient>
+    <clipPath id="hexChamfer">
+      <polygon points="22,3 878,3 897,22 897,328 878,347 22,347 3,328 3,22"/>
+    </clipPath>
   </defs>
 
-  <rect x="2" y="2" width="896" height="344" rx="18" fill="url(#hexBg)" stroke="#1E293B" stroke-width="1.5"/>
+  <g clip-path="url(#hexChamfer)">
+    <rect width="900" height="350" fill="url(#hexBg)"/>
+    <!-- Corner Crystal Facets -->
+    <polygon points="0,0 130,0 55,65 0,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
+    <polygon points="900,0 770,0 845,65 900,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
 
-  <!-- Subtle Side Circuit Traces -->
-  <path d="M 32 118 L 118 118 L 136 136" fill="none" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="1.2"/>
-  <path d="M 32 278 L 118 278 L 136 260" fill="none" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="1.2"/>
-  <path d="M 868 118 L 782 118 L 764 136" fill="none" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="1.2"/>
-  <path d="M 868 278 L 782 278 L 764 260" fill="none" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="1.2"/>
-  <circle cx="32" cy="118" r="3" fill="#BAE6FD" opacity="0.6"/>
-  <circle cx="32" cy="278" r="3" fill="#BAE6FD" opacity="0.6"/>
-  <circle cx="868" cy="118" r="3" fill="#BAE6FD" opacity="0.6"/>
-  <circle cx="868" cy="278" r="3" fill="#BAE6FD" opacity="0.6"/>
+    <!-- Circuit Traces -->
+    <path d="M 34 118 L 118 118 L 136 136" fill="none" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1.3"/>
+    <path d="M 34 278 L 118 278 L 136 260" fill="none" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1.3"/>
+    <path d="M 866 118 L 782 118 L 764 136" fill="none" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1.3"/>
+    <path d="M 866 278 L 782 278 L 764 260" fill="none" stroke="#E0F2FE" stroke-opacity="0.35" stroke-width="1.3"/>
 
-  <!-- Header -->
-  <text x="450" y="38" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="19" font-weight="900" letter-spacing="3">TECH STACK MATRIX</text>
-  <line x1="290" y1="50" x2="610" y2="50" stroke="url(#hexLine)" stroke-width="1.6"/>
+    <!-- Header -->
+    <text x="450" y="39" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="900" letter-spacing="3.5">TECH STACK MATRIX</text>
+    <line x1="275" y1="51" x2="625" y2="51" stroke="url(#hexRim)" stroke-width="1.8"/>
 
-  <polygon points="76,55 77.4,58.6 81,60 77.4,61.4 76,65 74.6,61.4 71,60 74.6,58.6" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" begin="0.2s" repeatCount="indefinite"/></polygon>
-  <polygon points="824,55 825.4,58.6 829,60 825.4,61.4 824,65 822.6,61.4 819,60 822.6,58.6" fill="#E0F2FE" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.6s" begin="1.0s" repeatCount="indefinite"/></polygon>
-  <polygon points="84,307.5 85.26,310.74 88.5,312 85.26,313.26 84,316.5 82.74,313.26 79.5,312 82.74,310.74" fill="#BAE6FD" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.9s" begin="0.8s" repeatCount="indefinite"/></polygon>
-  <polygon points="816,307.5 817.26,310.74 820.5,312 817.26,313.26 816,316.5 814.74,313.26 811.5,312 814.74,310.74" fill="#BAE6FD" opacity="0.85"><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="1.5s" repeatCount="indefinite"/></polygon>
+    <g opacity="0.9"><circle cx="72" cy="54" r="3.0" fill="#38BDF8" opacity="0.35"/><polygon points="68.175,50.175 72,52.47 75.825,50.175 73.53,54 75.825,57.825 72,55.53 68.175,57.825 70.47,54" fill="#E0F2FE" opacity="0.55"/><polygon points="72,45.5 73.53,52.47 80.5,54 73.53,55.53 72,62.5 70.47,55.53 63.5,54 70.47,52.47" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" begin="0.2s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="828" cy="54" r="3.0" fill="#38BDF8" opacity="0.35"/><polygon points="824.175,50.175 828,52.47 831.825,50.175 829.53,54 831.825,57.825 828,55.53 824.175,57.825 826.47,54" fill="#E0F2FE" opacity="0.55"/><polygon points="828,45.5 829.53,52.47 836.5,54 829.53,55.53 828,62.5 826.47,55.53 819.5,54 826.47,52.47" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" begin="0.9s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="74" cy="310" r="2.4" fill="#38BDF8" opacity="0.35"/><polygon points="70.85,306.85 74,308.74 77.15,306.85 75.26,310 77.15,313.15 74,311.26 70.85,313.15 72.74,310" fill="#E0F2FE" opacity="0.55"/><polygon points="74,303 75.26,308.74 81,310 75.26,311.26 74,317 72.74,311.26 67,310 72.74,308.74" fill="#BAE6FD"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.4s" begin="0.6s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="826" cy="310" r="2.4" fill="#38BDF8" opacity="0.35"/><polygon points="822.85,306.85 826,308.74 829.15,306.85 827.26,310 829.15,313.15 826,311.26 822.85,313.15 824.74,310" fill="#E0F2FE" opacity="0.55"/><polygon points="826,303 827.26,308.74 833,310 827.26,311.26 826,317 824.74,311.26 819,310 824.74,308.74" fill="#F5D0FE"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.9s" begin="1.3s" repeatCount="indefinite"/></g>
 
-  <!-- Diamond Honeycomb Cells -->
+    <!-- Diamond Honeycomb Cells -->
   <g>
-    <polygon points="231.6,94.0 231.6,142.0 190.0,166.0 148.4,142.0 148.4,94.0 190.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.0s" repeatCount="indefinite"/>
+    <polygon points="231.6,94.0 231.6,142.0 190.0,166.0 148.4,142.0 148.4,94.0 190.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.0s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="226.4,97.0 226.4,139.0 190.0,160.0 153.6,139.0 153.6,97.0 190.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="226.4,97.0 226.4,139.0 190.0,160.0 153.6,139.0 153.6,97.0 190.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="190.0" cy="106.0" r="5" fill="#38BDF8">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.0s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.0s" repeatCount="indefinite"/>
     </circle>
-    <text x="190.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Python</text>
+    <text x="190.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Python</text>
   </g>  <g>
-    <polygon points="335.6,94.0 335.6,142.0 294.0,166.0 252.4,142.0 252.4,94.0 294.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.25s" repeatCount="indefinite"/>
+    <polygon points="335.6,94.0 335.6,142.0 294.0,166.0 252.4,142.0 252.4,94.0 294.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.22s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="330.4,97.0 330.4,139.0 294.0,160.0 257.6,139.0 257.6,97.0 294.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="330.4,97.0 330.4,139.0 294.0,160.0 257.6,139.0 257.6,97.0 294.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="294.0" cy="106.0" r="5" fill="#2DD4BF">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.25s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.22s" repeatCount="indefinite"/>
     </circle>
-    <text x="294.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">FastAPI</text>
+    <text x="294.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">FastAPI</text>
   </g>  <g>
-    <polygon points="439.6,94.0 439.6,142.0 398.0,166.0 356.4,142.0 356.4,94.0 398.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.5s" repeatCount="indefinite"/>
+    <polygon points="439.6,94.0 439.6,142.0 398.0,166.0 356.4,142.0 356.4,94.0 398.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.44s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="434.4,97.0 434.4,139.0 398.0,160.0 361.6,139.0 361.6,97.0 398.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="434.4,97.0 434.4,139.0 398.0,160.0 361.6,139.0 361.6,97.0 398.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="398.0" cy="106.0" r="5" fill="#34D399">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.5s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.44s" repeatCount="indefinite"/>
     </circle>
-    <text x="398.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Django</text>
+    <text x="398.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Django</text>
   </g>  <g>
-    <polygon points="543.6,94.0 543.6,142.0 502.0,166.0 460.4,142.0 460.4,94.0 502.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.75s" repeatCount="indefinite"/>
+    <polygon points="543.6,94.0 543.6,142.0 502.0,166.0 460.4,142.0 460.4,94.0 502.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.66s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="538.4,97.0 538.4,139.0 502.0,160.0 465.6,139.0 465.6,97.0 502.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="538.4,97.0 538.4,139.0 502.0,160.0 465.6,139.0 465.6,97.0 502.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="502.0" cy="106.0" r="5" fill="#60A5FA">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.75s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.66s" repeatCount="indefinite"/>
     </circle>
-    <text x="502.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">React</text>
+    <text x="502.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">React</text>
   </g>  <g>
-    <polygon points="647.6,94.0 647.6,142.0 606.0,166.0 564.4,142.0 564.4,94.0 606.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.0s" repeatCount="indefinite"/>
+    <polygon points="647.6,94.0 647.6,142.0 606.0,166.0 564.4,142.0 564.4,94.0 606.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.88s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="642.4,97.0 642.4,139.0 606.0,160.0 569.6,139.0 569.6,97.0 606.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
-    <circle cx="606.0" cy="106.0" r="5" fill="#A78BFA">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.0s" repeatCount="indefinite"/>
+    <polygon points="642.4,97.0 642.4,139.0 606.0,160.0 569.6,139.0 569.6,97.0 606.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+    <circle cx="606.0" cy="106.0" r="5" fill="#C084FC">
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.88s" repeatCount="indefinite"/>
     </circle>
-    <text x="606.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Vite</text>
+    <text x="606.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Vite</text>
   </g>  <g>
-    <polygon points="751.6,94.0 751.6,142.0 710.0,166.0 668.4,142.0 668.4,94.0 710.0,70.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.25s" repeatCount="indefinite"/>
+    <polygon points="751.6,94.0 751.6,142.0 710.0,166.0 668.4,142.0 668.4,94.0 710.0,70.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.1s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="746.4,97.0 746.4,139.0 710.0,160.0 673.6,139.0 673.6,97.0 710.0,76.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="746.4,97.0 746.4,139.0 710.0,160.0 673.6,139.0 673.6,97.0 710.0,76.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="710.0" cy="106.0" r="5" fill="#FDE047">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.25s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.1s" repeatCount="indefinite"/>
     </circle>
-    <text x="710.0" y="130.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">JavaScript</text>
+    <text x="710.0" y="130.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">JavaScript</text>
   </g>  <g>
-    <polygon points="283.6,174.0 283.6,222.0 242.0,246.0 200.4,222.0 200.4,174.0 242.0,150.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.45s" repeatCount="indefinite"/>
+    <polygon points="283.6,174.0 283.6,222.0 242.0,246.0 200.4,222.0 200.4,174.0 242.0,150.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.4s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="278.4,177.0 278.4,219.0 242.0,240.0 205.6,219.0 205.6,177.0 242.0,156.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="278.4,177.0 278.4,219.0 242.0,240.0 205.6,219.0 205.6,177.0 242.0,156.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="242.0" cy="186.0" r="5" fill="#38BDF8">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.45s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="242.0" y="210.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Tailwind</text>
+    <text x="242.0" y="210.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Tailwind</text>
   </g>  <g>
-    <polygon points="387.6,174.0 387.6,222.0 346.0,246.0 304.4,222.0 304.4,174.0 346.0,150.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.7s" repeatCount="indefinite"/>
+    <polygon points="387.6,174.0 387.6,222.0 346.0,246.0 304.4,222.0 304.4,174.0 346.0,150.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.62s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="382.4,177.0 382.4,219.0 346.0,240.0 309.6,219.0 309.6,177.0 346.0,156.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
-    <circle cx="346.0" cy="186.0" r="5" fill="#F8FAFC">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.7s" repeatCount="indefinite"/>
+    <polygon points="382.4,177.0 382.4,219.0 346.0,240.0 309.6,219.0 309.6,177.0 346.0,156.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+    <circle cx="346.0" cy="186.0" r="5" fill="#FFFFFF">
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.62s" repeatCount="indefinite"/>
     </circle>
-    <text x="346.0" y="210.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Three.js</text>
+    <text x="346.0" y="210.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Three.js</text>
   </g>  <g>
-    <polygon points="491.6,174.0 491.6,222.0 450.0,246.0 408.4,222.0 408.4,174.0 450.0,150.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.95s" repeatCount="indefinite"/>
+    <polygon points="491.6,174.0 491.6,222.0 450.0,246.0 408.4,222.0 408.4,174.0 450.0,150.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.84s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="486.4,177.0 486.4,219.0 450.0,240.0 413.6,219.0 413.6,177.0 450.0,156.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="486.4,177.0 486.4,219.0 450.0,240.0 413.6,219.0 413.6,177.0 450.0,156.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="450.0" cy="186.0" r="5" fill="#60A5FA">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.95s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.84s" repeatCount="indefinite"/>
     </circle>
-    <text x="450.0" y="210.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">PostgreSQL</text>
+    <text x="450.0" y="210.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">PostgreSQL</text>
   </g>  <g>
-    <polygon points="595.6,174.0 595.6,222.0 554.0,246.0 512.4,222.0 512.4,174.0 554.0,150.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.2s" repeatCount="indefinite"/>
+    <polygon points="595.6,174.0 595.6,222.0 554.0,246.0 512.4,222.0 512.4,174.0 554.0,150.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.06s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="590.4,177.0 590.4,219.0 554.0,240.0 517.6,219.0 517.6,177.0 554.0,156.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="590.4,177.0 590.4,219.0 554.0,240.0 517.6,219.0 517.6,177.0 554.0,156.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="554.0" cy="186.0" r="5" fill="#4ADE80">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.2s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.06s" repeatCount="indefinite"/>
     </circle>
-    <text x="554.0" y="210.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Neon DB</text>
+    <text x="554.0" y="210.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Neon DB</text>
   </g>  <g>
-    <polygon points="699.6,174.0 699.6,222.0 658.0,246.0 616.4,222.0 616.4,174.0 658.0,150.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.45s" repeatCount="indefinite"/>
+    <polygon points="699.6,174.0 699.6,222.0 658.0,246.0 616.4,222.0 616.4,174.0 658.0,150.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.28s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="694.4,177.0 694.4,219.0 658.0,240.0 621.6,219.0 621.6,177.0 658.0,156.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="694.4,177.0 694.4,219.0 658.0,240.0 621.6,219.0 621.6,177.0 658.0,156.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="658.0" cy="186.0" r="5" fill="#93C5FD">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.45s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.28s" repeatCount="indefinite"/>
     </circle>
-    <text x="658.0" y="210.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">SQLite</text>
+    <text x="658.0" y="210.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">SQLite</text>
   </g>  <g>
-    <polygon points="231.6,254.0 231.6,302.0 190.0,326.0 148.4,302.0 148.4,254.0 190.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+    <polygon points="231.6,254.0 231.6,302.0 190.0,326.0 148.4,302.0 148.4,254.0 190.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="0.8s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="226.4,257.0 226.4,299.0 190.0,320.0 153.6,299.0 153.6,257.0 190.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="226.4,257.0 226.4,299.0 190.0,320.0 153.6,299.0 153.6,257.0 190.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="190.0" cy="266.0" r="5" fill="#FB923C">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="0.9s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="0.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="190.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">Scikit-Learn</text>
+    <text x="190.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">Scikit-Learn</text>
   </g>  <g>
-    <polygon points="335.6,254.0 335.6,302.0 294.0,326.0 252.4,302.0 252.4,254.0 294.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.15s" repeatCount="indefinite"/>
+    <polygon points="335.6,254.0 335.6,302.0 294.0,326.0 252.4,302.0 252.4,254.0 294.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.02s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="330.4,257.0 330.4,299.0 294.0,320.0 257.6,299.0 257.6,257.0 294.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
-    <circle cx="294.0" cy="266.0" r="5" fill="#C084FC">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.15s" repeatCount="indefinite"/>
+    <polygon points="330.4,257.0 330.4,299.0 294.0,320.0 257.6,299.0 257.6,257.0 294.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+    <circle cx="294.0" cy="266.0" r="5" fill="#E879F9">
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.02s" repeatCount="indefinite"/>
     </circle>
-    <text x="294.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">YOLOv8</text>
+    <text x="294.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">YOLOv8</text>
   </g>  <g>
-    <polygon points="439.6,254.0 439.6,302.0 398.0,326.0 356.4,302.0 356.4,254.0 398.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
+    <polygon points="439.6,254.0 439.6,302.0 398.0,326.0 356.4,302.0 356.4,254.0 398.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.24s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="434.4,257.0 434.4,299.0 398.0,320.0 361.6,299.0 361.6,257.0 398.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="434.4,257.0 434.4,299.0 398.0,320.0 361.6,299.0 361.6,257.0 398.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="398.0" cy="266.0" r="5" fill="#4ADE80">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.4s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.24s" repeatCount="indefinite"/>
     </circle>
-    <text x="398.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">OpenCV</text>
+    <text x="398.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">OpenCV</text>
   </g>  <g>
-    <polygon points="543.6,254.0 543.6,302.0 502.0,326.0 460.4,302.0 460.4,254.0 502.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.65s" repeatCount="indefinite"/>
+    <polygon points="543.6,254.0 543.6,302.0 502.0,326.0 460.4,302.0 460.4,254.0 502.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.46s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="538.4,257.0 538.4,299.0 502.0,320.0 465.6,299.0 465.6,257.0 502.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="538.4,257.0 538.4,299.0 502.0,320.0 465.6,299.0 465.6,257.0 502.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="502.0" cy="266.0" r="5" fill="#7DD3FC">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.65s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.46s" repeatCount="indefinite"/>
     </circle>
-    <text x="502.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">Gemini API</text>
+    <text x="502.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700">Gemini API</text>
   </g>  <g>
-    <polygon points="647.6,254.0 647.6,302.0 606.0,326.0 564.4,302.0 564.4,254.0 606.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="1.9s" repeatCount="indefinite"/>
+    <polygon points="647.6,254.0 647.6,302.0 606.0,326.0 564.4,302.0 564.4,254.0 606.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.68s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="642.4,257.0 642.4,299.0 606.0,320.0 569.6,299.0 569.6,257.0 606.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
-    <circle cx="606.0" cy="266.0" r="5" fill="#F8FAFC">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="1.9s" repeatCount="indefinite"/>
+    <polygon points="642.4,257.0 642.4,299.0 606.0,320.0 569.6,299.0 569.6,257.0 606.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+    <circle cx="606.0" cy="266.0" r="5" fill="#FFFFFF">
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.68s" repeatCount="indefinite"/>
     </circle>
-    <text x="606.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Vercel</text>
+    <text x="606.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Vercel</text>
   </g>  <g>
-    <polygon points="751.6,254.0 751.6,302.0 710.0,326.0 668.4,302.0 668.4,254.0 710.0,230.0" fill="#09101E" stroke="#334155" stroke-width="1.6">
-      <animate attributeName="stroke" values="#1E293B;#E0F2FE;#38BDF8;#1E293B" keyTimes="0;0.22;0.42;1" dur="4.2s" begin="2.15s" repeatCount="indefinite"/>
+    <polygon points="751.6,254.0 751.6,302.0 710.0,326.0 668.4,302.0 668.4,254.0 710.0,230.0" fill="#0A1324" stroke="#334155" stroke-width="1.8">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="1.9s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="746.4,257.0 746.4,299.0 710.0,320.0 673.6,299.0 673.6,257.0 710.0,236.0" fill="url(#hexFill)" stroke="#E0F2FE" stroke-opacity="0.12" stroke-width="1"/>
+    <polygon points="746.4,257.0 746.4,299.0 710.0,320.0 673.6,299.0 673.6,257.0 710.0,236.0" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
     <circle cx="710.0" cy="266.0" r="5" fill="#5EEAD4">
-      <animate attributeName="r" values="4.5;6;4.5" dur="4.2s" begin="2.15s" repeatCount="indefinite"/>
+      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="1.9s" repeatCount="indefinite"/>
     </circle>
-    <text x="710.0" y="290.0" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Render</text>
+    <text x="710.0" y="290.0" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, 'Fira Code', monospace" font-size="11.5" font-weight="700">Render</text>
   </g>
+  </g>
+
+  <polygon points="22,3 878,3 897,22 897,328 878,347 22,347 3,328 3,22" fill="none" stroke="url(#hexRim)" stroke-opacity="0.65" stroke-width="1.6"/>
 </svg>

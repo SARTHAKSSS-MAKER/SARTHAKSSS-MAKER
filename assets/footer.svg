@@ -1,13 +1,15 @@
-<svg width="900" height="126" viewBox="0 0 900 126" xmlns="http://www.w3.org/2000/svg">
+<svg width="900" height="122" viewBox="0 0 900 122" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="fLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#BAE6FD" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    <linearGradient id="fRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.2"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0.35"/>
     </linearGradient>
   </defs>
-  <rect x="2" y="2" width="896" height="122" rx="16" fill="#0A0F1A" stroke="#1E293B" stroke-width="1.5"/>
-  <line x1="140" y1="20" x2="760" y2="20" stroke="url(#fLine)" stroke-width="1.4"/>
-  <text x="450" y="62" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', Georgia, serif" font-size="16" font-style="italic">“Simplicity is the soul of efficiency.”</text>
-  <text x="450" y="90" text-anchor="middle" fill="#BAE6FD" font-family="Consolas, monospace" font-size="12" font-weight="700">— Austin Freeman</text>
+  <polygon points="18,3 882,3 897,18 897,104 882,119 18,119 3,104 3,18" fill="#070C17" stroke="url(#fRim)" stroke-opacity="0.65" stroke-width="1.5"/>
+  <line x1="160" y1="20" x2="740" y2="20" stroke="url(#fRim)" stroke-width="1.4"/>
+  <text x="450" y="61" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Georgia, serif" font-size="16" font-style="italic">“Make it work, make it right, make it fast.”</text>
+  <text x="450" y="89" text-anchor="middle" fill="#E0F2FE" font-family="Consolas, monospace" font-size="12" font-weight="700">— Kent Beck</text>
+  <g opacity="0.9"><circle cx="72" cy="61" r="2.3" fill="#38BDF8" opacity="0.35"/><polygon points="69.075,58.075 72,59.83 74.925,58.075 73.17,61 74.925,63.925 72,62.17 69.075,63.925 70.83,61" fill="#E0F2FE" opacity="0.55"/><polygon points="72,54.5 73.17,59.83 78.5,61 73.17,62.17 72,67.5 70.83,62.17 65.5,61 70.83,59.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.4s" repeatCount="indefinite"/></g>
+  <g opacity="0.9"><circle cx="828" cy="61" r="2.3" fill="#38BDF8" opacity="0.35"/><polygon points="825.075,58.075 828,59.83 830.925,58.075 829.17,61 830.925,63.925 828,62.17 825.075,63.925 826.83,61" fill="#E0F2FE" opacity="0.55"/><polygon points="828,54.5 829.17,59.83 834.5,61 829.17,62.17 828,67.5 826.83,62.17 821.5,61 826.83,59.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="1.4s" repeatCount="indefinite"/></g>
 </svg>
