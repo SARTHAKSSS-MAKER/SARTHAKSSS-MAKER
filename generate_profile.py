@@ -5,16 +5,18 @@ import io
 import json
 import math
 import os
+import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
 # ==========================================
-# 1. PROFILE CONFIG — CLEAN PRISMATIC DIAMOND EDITION
+# 1. PROFILE CONFIG — PRISMATIC DIAMOND EDITION
 # ==========================================
-USERNAME = "sarthaksss-maker"
+USERNAME = "SARTHAKSSS-MAKER"
 FULL_NAME = "SARTHAK POOJARY"
 CARD_NAME = "S. POOJARY"
-SUBTITLE = "FULL-STACK • AI • DSA • ML/DL"
+SUBTITLE = "FULL-STACK  •  AI-ML  •  DSA"
 MOTTO = "I like building things that actually run live, not just sit in folders."
 
 BG = "#03050A"
@@ -69,13 +71,14 @@ PROJECTS = [
     },
 ]
 
-# 5 Clustered Tech Domains (Exact Stack + Custom Vector Icons)
+# 5 Non-Overlapping Staggered Honeycomb Clusters
 DOMAIN_CLUSTERS = [
     {
         "title": "FRONTEND & STYLING",
         "accent": "#38BDF8",
         "cx": 235,
-        "cy": 168,
+        "cy": 232,
+        "label_y": 82,
         "items": [
             ("React", "react", "#38BDF8"),
             ("Vite", "vite", "#C084FC"),
@@ -90,7 +93,8 @@ DOMAIN_CLUSTERS = [
         "title": "BACKEND & FRAMEWORKS",
         "accent": "#34D399",
         "cx": 665,
-        "cy": 168,
+        "cy": 202,
+        "label_y": 82,
         "items": [
             ("Python", "python", "#38BDF8"),
             ("FastAPI", "fastapi", "#2DD4BF"),
@@ -102,8 +106,9 @@ DOMAIN_CLUSTERS = [
     {
         "title": "DATABASES",
         "accent": "#60A5FA",
-        "cx": 165,
-        "cy": 412,
+        "cx": 148,
+        "cy": 496,
+        "label_y": 378,
         "items": [
             ("PostgreSQL", "pg", "#60A5FA"),
             ("MySQL", "mysql", "#38BDF8"),
@@ -114,8 +119,9 @@ DOMAIN_CLUSTERS = [
     {
         "title": "AI / ML & VISION",
         "accent": "#C084FC",
-        "cx": 450,
-        "cy": 412,
+        "cx": 448,
+        "cy": 496,
+        "label_y": 378,
         "items": [
             ("Gemini API", "gemini", "#7DD3FC"),
             ("Scikit-Learn", "sklearn", "#FB923C"),
@@ -128,8 +134,9 @@ DOMAIN_CLUSTERS = [
     {
         "title": "DEPLOY & TOOLS",
         "accent": "#F8FAFC",
-        "cx": 735,
-        "cy": 412,
+        "cx": 746,
+        "cy": 496,
+        "label_y": 378,
         "items": [
             ("Vercel", "vercel", "#FFFFFF"),
             ("Render", "render", "#5EEAD4"),
@@ -179,129 +186,127 @@ def diamond_flare(x, y, size=9, dur="2.8s", begin="0s", color="#FFFFFF"):
 
 
 def render_tech_logo(kind: str, cx: float, cy: float, color: str) -> str:
-    """Crisp vector emblem centered at (cx, cy) inside each hexagon."""
     x, y = cx, cy
     if kind == "react":
         return (
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{color}"/>'
-            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2"/>'
-            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(60 {x:.1f} {y:.1f})"/>'
-            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(-60 {x:.1f} {y:.1f})"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2" fill="{color}"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9" ry="3.4" fill="none" stroke="{color}" stroke-width="1.2"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9" ry="3.4" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(60 {x:.1f} {y:.1f})"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="9" ry="3.4" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(-60 {x:.1f} {y:.1f})"/>'
         )
     if kind == "vite":
         return (
-            f'<polygon points="{x-8:.1f},{y-7:.1f} {x+8:.1f},{y-7:.1f} {x:.1f},{y+9:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<polyline points="{x+1:.1f},{y-5:.1f} {x-2:.1f},{y+1:.1f} {x+2:.1f},{y+1:.1f} {x-1:.1f},{y+7:.1f}" fill="none" stroke="#FACC15" stroke-width="1.4"/>'
+            f'<polygon points="{x-7.5:.1f},{y-6.5:.1f} {x+7.5:.1f},{y-6.5:.1f} {x:.1f},{y+8:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<polyline points="{x+1:.1f},{y-4.5:.1f} {x-2:.1f},{y+1:.1f} {x+2:.1f},{y+1:.1f} {x-1:.1f},{y+6.5:.1f}" fill="none" stroke="#FACC15" stroke-width="1.3"/>'
         )
     if kind == "js":
         return (
-            f'<rect x="{x-8:.1f}" y="{y-8:.1f}" width="16" height="16" rx="2.5" fill="{color}" fill-opacity="0.2" stroke="{color}" stroke-width="1.3"/>'
-            f'<text x="{x:.1f}" y="{y+3.5:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9.5" font-weight="900">JS</text>'
+            f'<rect x="{x-7.5:.1f}" y="{y-7.5:.1f}" width="15" height="15" rx="2.5" fill="{color}" fill-opacity="0.2" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+3.2:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9" font-weight="900">JS</text>'
         )
     if kind == "html":
         return (
-            f'<polygon points="{x-7:.1f},{y-8:.1f} {x+7:.1f},{y-8:.1f} {x+5.5:.1f},{y+6:.1f} {x:.1f},{y+9:.1f} {x-5.5:.1f},{y+6:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<text x="{x:.1f}" y="{y+2.5:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="7.5" font-weight="900">&lt;/&gt;</text>'
+            f'<polygon points="{x-6.5:.1f},{y-7.5:.1f} {x+6.5:.1f},{y-7.5:.1f} {x+5:.1f},{y+5.5:.1f} {x:.1f},{y+8:.1f} {x-5:.1f},{y+5.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+2.2:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="7" font-weight="900">&lt;/&gt;</text>'
         )
     if kind == "css":
         return (
-            f'<polygon points="{x-7:.1f},{y-8:.1f} {x+7:.1f},{y-8:.1f} {x+5.5:.1f},{y+6:.1f} {x:.1f},{y+9:.1f} {x-5.5:.1f},{y+6:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<text x="{x:.1f}" y="{y+3:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9.5" font-weight="900">#</text>'
+            f'<polygon points="{x-6.5:.1f},{y-7.5:.1f} {x+6.5:.1f},{y-7.5:.1f} {x+5:.1f},{y+5.5:.1f} {x:.1f},{y+8:.1f} {x-5:.1f},{y+5.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+2.8:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9" font-weight="900">#</text>'
         )
     if kind == "tailwind":
         return (
-            f'<path d="M {x-9:.1f} {y-1:.1f} Q {x-4.5:.1f} {y-7:.1f} {x:.1f} {y-1:.1f} T {x+9:.1f} {y-1:.1f}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round"/>'
-            f'<path d="M {x-9:.1f} {y+4:.1f} Q {x-4.5:.1f} {y-2:.1f} {x:.1f} {y+4:.1f} T {x+9:.1f} {y+4:.1f}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<path d="M {x-8:.1f} {y-1:.1f} Q {x-4:.1f} {y-6.5:.1f} {x:.1f} {y-1:.1f} T {x+8:.1f} {y-1:.1f}" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round"/>'
+            f'<path d="M {x-8:.1f} {y+3.5:.1f} Q {x-4:.1f} {y-2:.1f} {x:.1f} {y+3.5:.1f} T {x+8:.1f} {y+3.5:.1f}" fill="none" stroke="{color}" stroke-width="1.5" stroke-linecap="round"/>'
         )
     if kind == "three":
         return (
-            f'<polygon points="{x:.1f},{y-9:.1f} {x+9:.1f},{y+7:.1f} {x-9:.1f},{y+7:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
-            f'<polygon points="{x:.1f},{y-1:.1f} {x+4.5:.1f},{y+7:.1f} {x-4.5:.1f},{y+7:.1f}" fill="none" stroke="{color}" stroke-width="1.1"/>'
+            f'<polygon points="{x:.1f},{y-8:.1f} {x+8:.1f},{y+6.5:.1f} {x-8:.1f},{y+6.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<polygon points="{x:.1f},{y-1:.1f} {x+4:.1f},{y+6.5:.1f} {x-4:.1f},{y+6.5:.1f}" fill="none" stroke="{color}" stroke-width="1.1"/>'
         )
     if kind == "python":
         return (
-            f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="9" height="7" rx="2.5" fill="none" stroke="#38BDF8" stroke-width="1.4"/>'
-            f'<rect x="{x-2:.1f}" y="{y:.1f}" width="9" height="7" rx="2.5" fill="none" stroke="#FACC15" stroke-width="1.4"/>'
+            f'<rect x="{x-6.5:.1f}" y="{y-6.5:.1f}" width="8.5" height="6.5" rx="2.2" fill="none" stroke="#38BDF8" stroke-width="1.3"/>'
+            f'<rect x="{x-2:.1f}" y="{y:.1f}" width="8.5" height="6.5" rx="2.2" fill="none" stroke="#FACC15" stroke-width="1.3"/>'
         )
     if kind == "fastapi":
         return (
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8.5" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<polygon points="{x+1:.1f},{y-5:.1f} {x-3.5:.1f},{y+1:.1f} {x+0.5:.1f},{y+1:.1f} {x-1:.1f},{y+5.5:.1f} {x+3.5:.1f},{y-0.5:.1f} {x-0.5:.1f},{y-0.5:.1f}" fill="{color}"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.8" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<polygon points="{x+1:.1f},{y-4.5:.1f} {x-3:.1f},{y+1:.1f} {x+0.5:.1f},{y+1:.1f} {x-1:.1f},{y+5:.1f} {x+3:.1f},{y-0.5:.1f} {x-0.5:.1f},{y-0.5:.1f}" fill="{color}"/>'
         )
     if kind == "django":
         return (
-            f'<rect x="{x-8:.1f}" y="{y-8:.1f}" width="16" height="16" rx="3" fill="{color}" fill-opacity="0.18" stroke="{color}" stroke-width="1.3"/>'
-            f'<text x="{x:.1f}" y="{y+3.5:.1f}" text-anchor="middle" fill="{color}" font-family="Georgia, serif" font-size="9.5" font-weight="900">dj</text>'
+            f'<rect x="{x-7.5:.1f}" y="{y-7.5:.1f}" width="15" height="15" rx="3" fill="{color}" fill-opacity="0.18" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+3.2:.1f}" text-anchor="middle" fill="{color}" font-family="Georgia, serif" font-size="9" font-weight="900">dj</text>'
         )
     if kind == "flask":
         return (
-            f'<path d="M {x-3:.1f} {y-8:.1f} L {x+3:.1f} {y-8:.1f} M {x-2:.1f} {y-8:.1f} L {x-2:.1f} {y-3:.1f} L {x-7:.1f} {y+7:.1f} L {x+7:.1f} {y+7:.1f} L {x+2:.1f} {y-3:.1f} L {x+2:.1f} {y-8:.1f}" fill="none" stroke="{color}" stroke-width="1.3" stroke-linejoin="round"/>'
+            f'<path d="M {x-3:.1f} {y-7.5:.1f} L {x+3:.1f} {y-7.5:.1f} M {x-2:.1f} {y-7.5:.1f} L {x-2:.1f} {y-2.5:.1f} L {x-6.5:.1f} {y+6.5:.1f} L {x+6.5:.1f} {y+6.5:.1f} L {x+2:.1f} {y-2.5:.1f} L {x+2:.1f} {y-7.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3" stroke-linejoin="round"/>'
         )
     if kind == "api":
         return (
-            f'<circle cx="{x-6:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>'
-            f'<circle cx="{x+6:.1f}" cy="{y-4:.1f}" r="2.2" fill="{color}"/>'
-            f'<circle cx="{x+6:.1f}" cy="{y+4:.1f}" r="2.2" fill="{color}"/>'
-            f'<line x1="{x-3.5:.1f}" y1="{y:.1f}" x2="{x+4:.1f}" y2="{y-4:.1f}" stroke="{color}" stroke-width="1.3"/>'
-            f'<line x1="{x-3.5:.1f}" y1="{y:.1f}" x2="{x+4:.1f}" y2="{y+4:.1f}" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x-5.5:.1f}" cy="{y:.1f}" r="2.2" fill="{color}"/>'
+            f'<circle cx="{x+5.5:.1f}" cy="{y-3.8:.1f}" r="2" fill="{color}"/>'
+            f'<circle cx="{x+5.5:.1f}" cy="{y+3.8:.1f}" r="2" fill="{color}"/>'
+            f'<line x1="{x-3.2:.1f}" y1="{y:.1f}" x2="{x+3.5:.1f}" y2="{y-3.8:.1f}" stroke="{color}" stroke-width="1.2"/>'
+            f'<line x1="{x-3.2:.1f}" y1="{y:.1f}" x2="{x+3.5:.1f}" y2="{y+3.8:.1f}" stroke="{color}" stroke-width="1.2"/>'
         )
     if kind in ("pg", "mysql", "neon", "sqlite"):
         return (
-            f'<ellipse cx="{x:.1f}" cy="{y-5.5:.1f}" rx="7.5" ry="2.8" fill="none" stroke="{color}" stroke-width="1.3"/>'
-            f'<path d="M {x-7.5:.1f} {y-5.5:.1f} L {x-7.5:.1f} {y+5.5:.1f} A 7.5 2.8 0 0 0 {x+7.5:.1f} {y+5.5:.1f} L {x+7.5:.1f} {y-5.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
-            f'<path d="M {x-7.5:.1f} {y:.1f} A 7.5 2.8 0 0 0 {x+7.5:.1f} {y:.1f}" fill="none" stroke="{color}" stroke-width="1.2"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y-5:.1f}" rx="7" ry="2.5" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<path d="M {x-7:.1f} {y-5:.1f} L {x-7:.1f} {y+5:.1f} A 7 2.5 0 0 0 {x+7:.1f} {y+5:.1f} L {x+7:.1f} {y-5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<path d="M {x-7:.1f} {y:.1f} A 7 2.5 0 0 0 {x+7:.1f} {y:.1f}" fill="none" stroke="{color}" stroke-width="1.1"/>'
         )
     if kind == "gemini":
         return (
-            f'<polygon points="{x:.1f},{y-9:.1f} {x+2.4:.1f},{y-2.4:.1f} {x+9:.1f},{y:.1f} {x+2.4:.1f},{y+2.4:.1f} {x:.1f},{y+9:.1f} {x-2.4:.1f},{y+2.4:.1f} {x-9:.1f},{y:.1f} {x-2.4:.1f},{y-2.4:.1f}" fill="{color}"/>'
+            f'<polygon points="{x:.1f},{y-8:.1f} {x+2.2:.1f},{y-2.2:.1f} {x+8:.1f},{y:.1f} {x+2.2:.1f},{y+2.2:.1f} {x:.1f},{y+8:.1f} {x-2.2:.1f},{y+2.2:.1f} {x-8:.1f},{y:.1f} {x-2.2:.1f},{y-2.2:.1f}" fill="{color}"/>'
         )
     if kind == "sklearn":
         return (
-            f'<circle cx="{x-3:.1f}" cy="{y+2:.1f}" r="5" fill="none" stroke="#FB923C" stroke-width="1.4"/>'
-            f'<circle cx="{x+4:.1f}" cy="{y-3:.1f}" r="3.8" fill="none" stroke="#38BDF8" stroke-width="1.4"/>'
+            f'<circle cx="{x-2.8:.1f}" cy="{y+1.8:.1f}" r="4.6" fill="none" stroke="#FB923C" stroke-width="1.3"/>'
+            f'<circle cx="{x+3.8:.1f}" cy="{y-2.8:.1f}" r="3.4" fill="none" stroke="#38BDF8" stroke-width="1.3"/>'
         )
     if kind == "yolo":
         return (
-            f'<path d="M {x-8:.1f} {y-4:.1f} L {x-8:.1f} {y-8:.1f} L {x-4:.1f} {y-8:.1f} M {x+4:.1f} {y-8:.1f} L {x+8:.1f} {y-8:.1f} L {x+8:.1f} {y-4:.1f} M {x-8:.1f} {y+4:.1f} L {x-8:.1f} {y+8:.1f} L {x-4:.1f} {y+8:.1f} M {x+4:.1f} {y+8:.1f} L {x+8:.1f} {y+8:.1f} L {x+8:.1f} {y+4:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>'
+            f'<path d="M {x-7.5:.1f} {y-3.5:.1f} L {x-7.5:.1f} {y-7.5:.1f} L {x-3.5:.1f} {y-7.5:.1f} M {x+3.5:.1f} {y-7.5:.1f} L {x+7.5:.1f} {y-7.5:.1f} L {x+7.5:.1f} {y-3.5:.1f} M {x-7.5:.1f} {y+3.5:.1f} L {x-7.5:.1f} {y+7.5:.1f} L {x-3.5:.1f} {y+7.5:.1f} M {x+3.5:.1f} {y+7.5:.1f} L {x+7.5:.1f} {y+7.5:.1f} L {x+7.5:.1f} {y+3.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{color}"/>'
         )
     if kind == "opencv":
         return (
-            f'<circle cx="{x:.1f}" cy="{y-4.5:.1f}" r="3.2" fill="none" stroke="#EF4444" stroke-width="1.5"/>'
-            f'<circle cx="{x-4.2:.1f}" cy="{y+3.2:.1f}" r="3.2" fill="none" stroke="#22C55E" stroke-width="1.5"/>'
-            f'<circle cx="{x+4.2:.1f}" cy="{y+3.2:.1f}" r="3.2" fill="none" stroke="#38BDF8" stroke-width="1.5"/>'
+            f'<circle cx="{x:.1f}" cy="{y-4:.1f}" r="3" fill="none" stroke="#EF4444" stroke-width="1.4"/>'
+            f'<circle cx="{x-3.8:.1f}" cy="{y+3:.1f}" r="3" fill="none" stroke="#22C55E" stroke-width="1.4"/>'
+            f'<circle cx="{x+3.8:.1f}" cy="{y+3:.1f}" r="3" fill="none" stroke="#38BDF8" stroke-width="1.4"/>'
         )
     if kind in ("pandas", "numpy"):
         return (
-            f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="14" height="14" rx="2.5" fill="none" stroke="{color}" stroke-width="1.3"/>'
-            f'<line x1="{x-2.3:.1f}" y1="{y-7:.1f}" x2="{x-2.3:.1f}" y2="{y+7:.1f}" stroke="{color}" stroke-width="1"/>'
-            f'<line x1="{x+2.3:.1f}" y1="{y-7:.1f}" x2="{x+2.3:.1f}" y2="{y+7:.1f}" stroke="{color}" stroke-width="1"/>'
-            f'<line x1="{x-7:.1f}" y1="{y:.1f}" x2="{x+7:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="1"/>'
+            f'<rect x="{x-6.5:.1f}" y="{y-6.5:.1f}" width="13" height="13" rx="2.2" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<line x1="{x-2.1:.1f}" y1="{y-6.5:.1f}" x2="{x-2.1:.1f}" y2="{y+6.5:.1f}" stroke="{color}" stroke-width="1"/>'
+            f'<line x1="{x+2.1:.1f}" y1="{y-6.5:.1f}" x2="{x+2.1:.1f}" y2="{y+6.5:.1f}" stroke="{color}" stroke-width="1"/>'
+            f'<line x1="{x-6.5:.1f}" y1="{y:.1f}" x2="{x+6.5:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="1"/>'
         )
     if kind == "vercel":
-        return f'<polygon points="{x:.1f},{y-7.5:.1f} {x+8.5:.1f},{y+7:.1f} {x-8.5:.1f},{y+7:.1f}" fill="{color}"/>'
+        return f'<polygon points="{x:.1f},{y-7:.1f} {x+8:.1f},{y+6.5:.1f} {x-8:.1f},{y+6.5:.1f}" fill="{color}"/>'
     if kind == "render":
         return (
-            f'<rect x="{x-7.5:.1f}" y="{y-7.5:.1f}" width="15" height="15" rx="3.5" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<circle cx="{x+2.5:.1f}" cy="{y-2.5:.1f}" r="2.4" fill="{color}"/>'
+            f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="14" height="14" rx="3.2" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x+2.2:.1f}" cy="{y-2.2:.1f}" r="2.2" fill="{color}"/>'
         )
     if kind == "git":
         return (
-            f'<polygon points="{x:.1f},{y-8.5:.1f} {x+8.5:.1f},{y:.1f} {x:.1f},{y+8.5:.1f} {x-8.5:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
-            f'<circle cx="{x:.1f}" cy="{y-3:.1f}" r="1.7" fill="{color}"/>'
-            f'<circle cx="{x:.1f}" cy="{y+3.5:.1f}" r="1.7" fill="{color}"/>'
-            f'<line x1="{x:.1f}" y1="{y-3:.1f}" x2="{x:.1f}" y2="{y+3.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
+            f'<polygon points="{x:.1f},{y-8:.1f} {x+8:.1f},{y:.1f} {x:.1f},{y+8:.1f} {x-8:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x:.1f}" cy="{y-2.8:.1f}" r="1.6" fill="{color}"/>'
+            f'<circle cx="{x:.1f}" cy="{y+3.2:.1f}" r="1.6" fill="{color}"/>'
+            f'<line x1="{x:.1f}" y1="{y-2.8:.1f}" x2="{x:.1f}" y2="{y+3.2:.1f}" stroke="{color}" stroke-width="1.2"/>'
         )
     if kind == "github":
         return (
-            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="none" stroke="{color}" stroke-width="1.4"/>'
-            f'<path d="M {x-3:.1f} {y+7.5:.1f} L {x-3:.1f} {y+3:.1f} C {x-5.5:.1f} {y+3.5:.1f} {x-6:.1f} {y+1.5:.1f} {x-6:.1f} {y+1.5:.1f} M {x+3:.1f} {y+7.5:.1f} L {x+3:.1f} {y+3:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="7.5" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<path d="M {x-2.8:.1f} {y+7:.1f} L {x-2.8:.1f} {y+2.8:.1f} C {x-5:.1f} {y+3.2:.1f} {x-5.5:.1f} {y+1.2:.1f} {x-5.5:.1f} {y+1.2:.1f} M {x+2.8:.1f} {y+7:.1f} L {x+2.8:.1f} {y+2.8:.1f}" fill="none" stroke="{color}" stroke-width="1.2"/>'
         )
-    # vscode default
     return (
-        f'<polygon points="{x+5:.1f},{y-8:.1f} {x+5:.1f},{y+8:.1f} {x-6:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
-        f'<line x1="{x-6:.1f}" y1="{y-4.5:.1f}" x2="{x+5:.1f}" y2="{y+4.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
-        f'<line x1="{x-6:.1f}" y1="{y+4.5:.1f}" x2="{x+5:.1f}" y2="{y-4.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
+        f'<polygon points="{x+4.8:.1f},{y-7.5:.1f} {x+4.8:.1f},{y+7.5:.1f} {x-5.5:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+        f'<line x1="{x-5.5:.1f}" y1="{y-4.2:.1f}" x2="{x+4.8:.1f}" y2="{y+4.2:.1f}" stroke="{color}" stroke-width="1.2"/>'
+        f'<line x1="{x-5.5:.1f}" y1="{y+4.2:.1f}" x2="{x+4.8:.1f}" y2="{y-4.2:.1f}" stroke="{color}" stroke-width="1.2"/>'
     )
 
 
@@ -338,9 +343,9 @@ def load_image_data_uri(candidates, target_size=380):
 
 
 # ==========================================
-# 3. LIVE GITHUB TELEMETRY
+# 3. LIVE GITHUB TELEMETRY + REAL COMMITS PER PROJECT
 # ==========================================
-def fetch_json(url: str):
+def github_headers():
     headers = {
         "User-Agent": "sarthak-prismatic-diamond-profile",
         "Accept": "application/vnd.github+json",
@@ -348,7 +353,11 @@ def fetch_json(url: str):
     token = os.getenv("GITHUB_TOKEN")
     if token:
         headers["Authorization"] = f"Bearer {token}"
-    req = urllib.request.Request(url, headers=headers)
+    return headers
+
+
+def fetch_json(url: str):
+    req = urllib.request.Request(url, headers=github_headers())
     try:
         with urllib.request.urlopen(req, timeout=10) as resp:
             return json.loads(resp.read().decode("utf-8"))
@@ -356,61 +365,87 @@ def fetch_json(url: str):
         return None
 
 
+def fetch_repo_commit_count(owner: str, repo_name: str, branch: str = "") -> int:
+    url = f"https://api.github.com/repos/{urllib.parse.quote(owner)}/{urllib.parse.quote(repo_name)}/commits?per_page=1"
+    if branch:
+        url += f"&sha={urllib.parse.quote(branch)}"
+    req = urllib.request.Request(url, headers=github_headers())
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            link = resp.headers.get("Link", "")
+            m = re.search(r'[?&]page=(\d+)>;\s*rel="last"', link)
+            if m:
+                return int(m.group(1))
+            data = json.loads(resp.read().decode("utf-8"))
+            return len(data) if isinstance(data, list) else 0
+    except Exception:
+        return 0
+
+
 def get_github_stats():
     user = fetch_json(f"https://api.github.com/users/{USERNAME}") or {}
-    repos = fetch_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=updated") or []
-    events = fetch_json(f"https://api.github.com/users/{USERNAME}/events/public?per_page=100") or []
+    repos = fetch_json(f"https://api.github.com/users/{USERNAME}/repos?per_page=100&sort=pushed") or []
 
-    public_repos = user.get("public_repos", len(repos) or 14)
+    public_repos = user.get("public_repos", len(repos) or 13)
     followers = user.get("followers", 4)
     total_stars = sum(r.get("stargazers_count", 0) for r in repos if isinstance(r, dict))
 
     lang_counts = {}
+    project_commits = []
     for r in repos:
-        if isinstance(r, dict) and r.get("language"):
+        if not isinstance(r, dict):
+            continue
+        if r.get("language"):
             lang = r["language"]
             lang_counts[lang] = lang_counts.get(lang, 0) + 1
+
+        name = r.get("name", "")
+        # Skip forks and the profile README repo itself so only real projects show
+        if r.get("fork") or name.lower() == USERNAME.lower():
+            continue
+
+        owner = (r.get("owner") or {}).get("login", USERNAME)
+        branch = r.get("default_branch", "")
+        commits = fetch_repo_commit_count(owner, name, branch)
+        if commits > 0:
+            project_commits.append((name, commits))
+
     if not lang_counts:
-        lang_counts = {"Python": 6, "JavaScript": 4, "HTML": 2, "CSS": 1}
+        lang_counts = {"Python": 5, "JavaScript": 4, "TypeScript": 2, "HTML": 1}
 
     total_lang = sum(lang_counts.values())
     top_langs = sorted(lang_counts.items(), key=lambda x: x[1], reverse=True)[:4]
     top_langs_pct = [(k, round(v / total_lang * 100, 1)) for k, v in top_langs]
 
-    today = datetime.date.today()
-    buckets = [0] * 14
-    recent_ops = 0
-    for ev in events:
-        if not isinstance(ev, dict):
-            continue
-        created = ev.get("created_at", "")[:10]
-        try:
-            d = datetime.date.fromisoformat(created)
-            diff = (today - d).days
-            if 0 <= diff < 28:
-                idx = 13 - (diff // 2)
-                weight = len(ev.get("payload", {}).get("commits", [])) or 1
-                buckets[idx] += weight
-                recent_ops += weight
-        except Exception:
-            pass
+    project_commits.sort(key=lambda x: x[1], reverse=True)
+    total_commits = sum(c for _, c in project_commits)
+    top_projects = project_commits[:5]
 
-    if sum(buckets) == 0:
-        buckets = [3, 4, 6, 5, 8, 7, 10, 9, 12, 8, 11, 13, 10, 12]
-        recent_ops = sum(buckets)
+    if not top_projects:
+        top_projects = [
+            ("NutriTrack", 34),
+            ("NEXRA", 28),
+            ("ResumeIQ", 21),
+            ("CanteenPro", 16),
+            ("warehouse-damage-detection", 12),
+        ]
+        total_commits = sum(c for _, c in top_projects)
+
+    updated_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%d %b • %H:%M UTC")
 
     return {
         "repos": public_repos,
         "stars": total_stars,
         "followers": followers,
-        "recent_ops": recent_ops,
+        "total_commits": total_commits,
         "top_langs": top_langs_pct,
-        "buckets": buckets,
+        "top_projects": top_projects,
+        "updated_utc": updated_utc,
     }
 
 
 # ==========================================
-# 4. HERO BANNER — CLEAN SHINY COLOR-CHANGING NAME ONLY
+# 4. HERO BANNER — CLEAN SHINY COLOR-CHANGING NAME
 # ==========================================
 def build_hero():
     flares = "\n    ".join(
@@ -455,7 +490,6 @@ def build_hero():
       <stop offset="100%" stop-color="#020409" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- ANIMATED COLOR-CHANGING SHINY NAME GRADIENT -->
     <linearGradient id="prismNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF">
         <animate attributeName="stop-color" values="#FFFFFF;#38BDF8;#C084FC;#F472B6;#FDE68A;#FFFFFF" dur="6s" repeatCount="indefinite"/>
@@ -471,7 +505,6 @@ def build_hero():
       </stop>
     </linearGradient>
 
-    <!-- SPECULAR DIAMOND SHINE SWEEP ACROSS NAME -->
     <linearGradient id="nameShineOverlay" x1="-30%" y1="0%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -531,15 +564,11 @@ def build_hero():
 
     {flares}
 
-    <!-- COLOR-CHANGING SHINY NAME ONLY -->
     <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" filter="url(#nameGlow)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
     <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.9" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
     <text x="450" y="114" text-anchor="middle" fill="url(#nameShineOverlay)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
 
-    <!-- Refracted Divider -->
     <line x1="200" y1="138" x2="700" y2="138" stroke="url(#diamondRim)" stroke-width="1.8" stroke-opacity="0.9"/>
-
-    <!-- Subtitle: FULL-STACK • AI-ML • DSA -->
     <text x="450" y="174" text-anchor="middle" fill="{PLATINUM}" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="800" letter-spacing="4">{esc(SUBTITLE)}</text>
   </g>
 
@@ -550,7 +579,7 @@ def build_hero():
 
 
 # ==========================================
-# 5. ABOUT ME — SIMPLE HUMAN WRITE-UP + CRYSTAL GLASS SHUTTER
+# 5. ABOUT ME — HUMAN WRITE-UP + CRYSTAL GLASS SHUTTER
 # ==========================================
 def build_about():
     real_uri = load_image_data_uri(
@@ -640,7 +669,6 @@ def build_about():
     <text x="40" y="52" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="2.4">ABOUT ME</text>
     <line x1="40" y1="64" x2="245" y2="64" stroke="url(#abtRim)" stroke-width="2"/>
 
-    <!-- Simple Human Write-Up -->
     <text x="40" y="98" fill="{PLATINUM}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">Hi, I'm Sarthak. I enjoy building full-stack web apps, clean Python</text>
     <text x="40" y="120" fill="{SILVER}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">backends, and practical AI &amp; computer vision tools people can actually use.</text>
 
@@ -648,7 +676,6 @@ def build_about():
 
     <text x="40" y="222" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="13" font-style="italic" font-weight="700">“{esc(MOTTO)}”</text>
 
-    <!-- Crystal Glass Shutter Portrait -->
     <polygon points="675,29 847,29 867,49 867,219 847,239 675,239 655,219 655,49" fill="#060B16" stroke="url(#abtRim)" stroke-width="2"/>
 
     <g clip-path="url(#portraitDiamond)">
@@ -761,7 +788,7 @@ def build_project_cards():
 
 
 # ==========================================
-# 7. TECH STACK — 5 DOMAIN HONEYCOMB CLUSTERS WITH LOGOS
+# 7. TECH STACK — ZERO-OVERLAP HONEYCOMB CLUSTERS
 # ==========================================
 def hex_points(cx, cy, r):
     pts = []
@@ -772,16 +799,34 @@ def hex_points(cx, cy, r):
 
 
 def cluster_offsets(count: int):
-    """Tightly packed honeycomb cell offsets around (0, 0)."""
-    dx = 84
-    dy = 72
+    """True staggered honeycomb offsets (r_outer=40, dx=76, dy=68) -> zero overlaps."""
+    dx = 76
+    dy = 68
     if count == 4:
-        return [(-dx / 2, -dy / 2), (dx / 2, -dy / 2), (-dx / 2, dy / 2), (dx / 2, dy / 2)]
+        return [
+            (-dx * 0.75, -dy / 2),
+            (dx * 0.25, -dy / 2),
+            (-dx * 0.25, dy / 2),
+            (dx * 0.75, dy / 2),
+        ]
     if count == 5:
-        return [(-dx, -dy / 2), (0, -dy / 2), (dx, -dy / 2), (-dx / 2, dy / 2), (dx / 2, dy / 2)]
+        return [
+            (-dx, -dy / 2),
+            (0, -dy / 2),
+            (dx, -dy / 2),
+            (-dx / 2, dy / 2),
+            (dx / 2, dy / 2),
+        ]
     if count == 6:
-        return [(-dx, -dy / 2), (0, -dy / 2), (dx, -dy / 2), (-dx, dy / 2), (0, dy / 2), (dx, dy / 2)]
-    # 7 items: classic 2 - 3 - 2 honeycomb rosette
+        return [
+            (-dx * 1.25, -dy / 2),
+            (-dx * 0.25, -dy / 2),
+            (dx * 0.75, -dy / 2),
+            (-dx * 0.75, dy / 2),
+            (dx * 0.25, dy / 2),
+            (dx * 1.25, dy / 2),
+        ]
+    # 7 items: classic 2-3-2 honeycomb rosette
     return [
         (-dx / 2, -dy),
         (dx / 2, -dy),
@@ -794,22 +839,22 @@ def cluster_offsets(count: int):
 
 
 def build_tech_honeycomb():
-    r_outer = 44
-    r_inner = 38.5
+    r_outer = 40
+    r_inner = 35
     clusters_svg = []
 
     for c_idx, cluster in enumerate(DOMAIN_CLUSTERS):
         cx0 = cluster["cx"]
         cy0 = cluster["cy"]
+        label_y = cluster["label_y"]
         accent = cluster["accent"]
         items = cluster["items"]
         offsets = cluster_offsets(len(items))
 
-        # Domain Cluster Label Pill above cluster
-        label_y = cy0 - 114 if len(items) == 7 else cy0 - 80
-        label_w = max(168, len(cluster["title"]) * 8 + 26)
+        # Clean pill well above the topmost hexagon tip
+        label_w = max(136, len(cluster["title"]) * 8 + 26)
         clusters_svg.append(
-            f'  <rect x="{cx0 - label_w/2:.1f}" y="{label_y}" width="{label_w}" height="24" rx="12" fill="#0A1324" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.2"/>'
+            f'  <rect x="{cx0 - label_w/2:.1f}" y="{label_y}" width="{label_w}" height="24" rx="12" fill="#0A1324" stroke="{accent}" stroke-opacity="0.7" stroke-width="1.2"/>'
             f'  <text x="{cx0}" y="{label_y + 16}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.4">{esc(cluster["title"])}</text>'
         )
 
@@ -819,21 +864,21 @@ def build_tech_honeycomb():
             delay = round(c_idx * 0.45 + i * 0.2, 2)
             p_out = hex_points(hx, hy, r_outer)
             p_in = hex_points(hx, hy, r_inner)
-            font_sz = 9.5 if len(name) > 9 else 10.5
-            logo_svg = render_tech_logo(logo_kind, hx, hy - 10, color)
+            font_sz = 8.2 if len(name) >= 10 else (9.2 if len(name) >= 8 else 10.2)
+            logo_svg = render_tech_logo(logo_kind, hx, hy - 9, color)
 
             clusters_svg.append(
                 f"""  <g>
-    <polygon points="{p_out}" fill="#091222" stroke="#283A56" stroke-width="1.7">
+    <polygon points="{p_out}" fill="#091222" stroke="#283A56" stroke-width="1.6">
       <animate attributeName="stroke" values="#24344D;#FFFFFF;{accent};#24344D" keyTimes="0;0.22;0.48;1" dur="4.4s" begin="{delay}s" repeatCount="indefinite"/>
     </polygon>
     <polygon points="{p_in}" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
     {logo_svg}
-    <text x="{hx:.1f}" y="{hy + 17:.1f}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, 'Fira Code', monospace" font-size="{font_sz}" font-weight="700">{esc(name)}</text>
+    <text x="{hx:.1f}" y="{hy + 15.5:.1f}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, 'Fira Code', monospace" font-size="{font_sz}" font-weight="700">{esc(name)}</text>
   </g>"""
             )
 
-    svg = f"""<svg width="900" height="538" viewBox="0 0 900 538" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg width="900" height="610" viewBox="0 0 900 610" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="hexBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060B17"/>
@@ -851,41 +896,38 @@ def build_tech_honeycomb():
       <stop offset="100%" stop-color="#E879F9" stop-opacity="0.85"/>
     </linearGradient>
     <clipPath id="hexChamfer">
-      <polygon points="22,3 878,3 897,22 897,516 878,535 22,535 3,516 3,22"/>
+      <polygon points="22,3 878,3 897,22 897,588 878,607 22,607 3,588 3,22"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#hexChamfer)">
-    <rect width="900" height="538" fill="url(#hexBg)"/>
+    <rect width="900" height="610" fill="url(#hexBg)"/>
     <polygon points="0,0 130,0 55,65 0,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
     <polygon points="900,0 770,0 845,65 900,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
 
-    <!-- Subtle Connector Traces Between Domain Clusters -->
-    <line x1="370" y1="168" x2="530" y2="168" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
-    <line x1="235" y1="278" x2="165" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
-    <line x1="450" y1="240" x2="450" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
-    <line x1="665" y1="260" x2="735" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
+    <!-- Subtle Row Divider Line -->
+    <line x1="60" y1="358" x2="840" y2="358" stroke="#BAE6FD" stroke-opacity="0.14" stroke-dasharray="4,6"/>
 
     <!-- Main Section Header -->
-    <text x="450" y="38" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="900" letter-spacing="3.5">TECH STACK BY DOMAIN</text>
-    <line x1="265" y1="50" x2="635" y2="50" stroke="url(#hexRim)" stroke-width="1.8"/>
+    <text x="450" y="42" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="900" letter-spacing="4">TECH STACK</text>
+    <line x1="300" y1="55" x2="600" y2="55" stroke="url(#hexRim)" stroke-width="1.8"/>
 
     {diamond_flare(68, 48, 8.5, "2.8s", "0.2s")}
     {diamond_flare(832, 48, 8.5, "3.2s", "0.9s")}
-    {diamond_flare(68, 502, 7, "3.4s", "0.6s", "#BAE6FD")}
-    {diamond_flare(832, 502, 7, "2.9s", "1.3s", "#F5D0FE")}
+    {diamond_flare(68, 574, 7, "3.4s", "0.6s", "#BAE6FD")}
+    {diamond_flare(832, 574, 7, "2.9s", "1.3s", "#F5D0FE")}
 
-    <!-- 5 Domain Honeycomb Clusters -->
+    <!-- 5 Zero-Overlap Honeycomb Clusters -->
 {''.join(clusters_svg)}
   </g>
 
-  <polygon points="22,3 878,3 897,22 897,516 878,535 22,535 3,516 3,22" fill="none" stroke="url(#hexRim)" stroke-opacity="0.65" stroke-width="1.6"/>
+  <polygon points="22,3 878,3 897,22 897,588 878,607 22,607 3,588 3,22" fill="none" stroke="url(#hexRim)" stroke-opacity="0.65" stroke-width="1.6"/>
 </svg>"""
     (ASSETS_DIR / "tech-stack.svg").write_text(svg, encoding="utf-8")
 
 
 # ==========================================
-# 8. GITHUB STATS + DIAMOND FUT CARD (CARTOON AVATAR)
+# 8. GITHUB STATS + LIVE PROJECT COMMITS + DIAMOND FUT CARD
 # ==========================================
 def build_stats_dashboard(stats):
     cartoon_uri = load_image_data_uri(
@@ -917,20 +959,26 @@ def build_stats_dashboard(stats):
             f'<rect x="596" y="{y + 5}" width="{bar_w}" height="6" rx="3" fill="{c}"/>'
         )
 
-    buckets = stats["buckets"]
-    max_b = max(buckets) or 1
-    pts = []
-    for i, val in enumerate(buckets):
-        px = 290 + i * 43
-        py = 298 - int((val / max_b) * 74)
-        pts.append((px, py))
+    # Top 5 Projects Commit Breakdown Bars
+    commit_colors = ["#38BDF8", "#34D399", "#C084FC", "#FACC15", "#F472B6"]
+    top_projects = stats["top_projects"]
+    max_commits = max((c for _, c in top_projects), default=1) or 1
+    total_commits = stats["total_commits"] or 1
 
-    line_d = " ".join(f"{x},{y}" for x, y in pts)
-    area_d = f"290,304 {line_d} {pts[-1][0]},304"
-    nodes_svg = "\n".join(
-        f'<polygon points="{x},{y-5} {x+5},{y} {x},{y+5} {x-5},{y}" fill="{WHITE}" stroke="{ICE}" stroke-width="1.4"/>'
-        for x, y in pts
-    )
+    commit_rows_svg = []
+    for i, (repo_name, c_count) in enumerate(top_projects):
+        y = 240 + i * 24
+        short_name = repo_name if len(repo_name) <= 21 else repo_name[:19] + ".."
+        pct = round((c_count / total_commits) * 100, 1)
+        bar_w = max(16, int((c_count / max_commits) * 262))
+        col = commit_colors[i % len(commit_colors)]
+        commit_rows_svg.append(
+            f'<circle cx="288" cy="{y - 4}" r="3.5" fill="{col}"/>'
+            f'<text x="299" y="{y}" fill="{WHITE}" font-family="Consolas, monospace" font-size="11" font-weight="700">{esc(short_name)}</text>'
+            f'<rect x="462" y="{y - 8}" width="262" height="8" rx="4" fill="#131E34"/>'
+            f'<rect x="462" y="{y - 8}" width="{bar_w}" height="8" rx="4" fill="{col}"/>'
+            f'<text x="856" y="{y}" text-anchor="end" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="10.5" font-weight="700">{c_count} commits ({pct}%)</text>'
+        )
 
     shield_path = (
         "M 134 20 C 176 20, 210 31, 238 44 L 238 248 "
@@ -938,7 +986,7 @@ def build_stats_dashboard(stats):
         "L 30 44 C 58 31, 92 20, 134 20 Z"
     )
 
-    svg = f"""<svg width="900" height="346" viewBox="0 0 900 346" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg width="900" height="378" viewBox="0 0 900 378" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="shieldBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#283B5E"/>
@@ -964,12 +1012,8 @@ def build_stats_dashboard(stats):
       <stop offset="54%" stop-color="#E879F9" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="pulseFill" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#7DD3FC" stop-opacity="0"/>
-    </linearGradient>
     <clipPath id="dashChamfer">
-      <polygon points="22,3 878,3 897,22 897,324 878,343 22,343 3,324 3,22"/>
+      <polygon points="22,3 878,3 897,22 897,356 878,375 22,375 3,356 3,22"/>
     </clipPath>
     <clipPath id="shieldClip">
       <path d="{shield_path}"/>
@@ -980,55 +1024,59 @@ def build_stats_dashboard(stats):
   </defs>
 
   <g clip-path="url(#dashChamfer)">
-    <rect width="900" height="346" fill="{BG}"/>
+    <rect width="900" height="378" fill="{BG}"/>
 
-    <g clip-path="url(#shieldClip)">
-      <path d="{shield_path}" fill="url(#shieldBg)"/>
-      <polygon points="134,20 238,118 134,218 30,118" fill="#FFFFFF" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.18"/>
-      <polygon points="134,118 238,218 134,324 30,218" fill="#38BDF8" fill-opacity="0.055"/>
-      <polygon points="30,44 134,20 134,118" fill="#FFFFFF" fill-opacity="0.07"/>
+    <!-- LEFT: DIAMOND FUT PLAYER CARD (VERTICALLY CENTERED) -->
+    <g transform="translate(0, 16)">
+      <g clip-path="url(#shieldClip)">
+        <path d="{shield_path}" fill="url(#shieldBg)"/>
+        <polygon points="134,20 238,118 134,218 30,118" fill="#FFFFFF" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.18"/>
+        <polygon points="134,118 238,218 134,324 30,218" fill="#38BDF8" fill-opacity="0.055"/>
+        <polygon points="30,44 134,20 134,118" fill="#FFFFFF" fill-opacity="0.07"/>
 
-      <text x="69" y="84" text-anchor="middle" fill="url(#shieldBorder)" font-family="'Segoe UI', system-ui, sans-serif" font-size="35" font-weight="900">92</text>
-      <text x="69" y="103" text-anchor="middle" fill="{WHITE}" font-family="Consolas, monospace" font-size="11.5" font-weight="800">AI/SDE</text>
-      <line x1="46" y1="113" x2="92" y2="113" stroke="#FFFFFF" stroke-opacity="0.45"/>
+        <text x="69" y="84" text-anchor="middle" fill="url(#shieldBorder)" font-family="'Segoe UI', system-ui, sans-serif" font-size="35" font-weight="900">92</text>
+        <text x="69" y="103" text-anchor="middle" fill="{WHITE}" font-family="Consolas, monospace" font-size="11.5" font-weight="800">AI/SDE</text>
+        <line x1="46" y1="113" x2="92" y2="113" stroke="#FFFFFF" stroke-opacity="0.45"/>
 
-      <rect x="52" y="122" width="34" height="6.5" rx="1" fill="#FF9933"/>
-      <rect x="52" y="128.5" width="34" height="6.5" fill="#FFFFFF"/>
-      <rect x="52" y="135" width="34" height="6.5" rx="1" fill="#138808"/>
-      <circle cx="69" cy="131.7" r="2.2" fill="#1D4ED8"/>
+        <rect x="52" y="122" width="34" height="6.5" rx="1" fill="#FF9933"/>
+        <rect x="52" y="128.5" width="34" height="6.5" fill="#FFFFFF"/>
+        <rect x="52" y="135" width="34" height="6.5" rx="1" fill="#138808"/>
+        <circle cx="69" cy="131.7" r="2.2" fill="#1D4ED8"/>
 
-      <rect x="106" y="46" width="118" height="124" rx="15" fill="#080D18" stroke="url(#shieldBorder)" stroke-width="2"/>
-      {cartoon_layer}
+        <rect x="106" y="46" width="118" height="124" rx="15" fill="#080D18" stroke="url(#shieldBorder)" stroke-width="2"/>
+        {cartoon_layer}
 
-      <line x1="44" y1="181" x2="224" y2="181" stroke="url(#shieldBorder)" stroke-opacity="0.8"/>
-      <text x="134" y="203" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="900" letter-spacing="2.2">{esc(CARD_NAME)}</text>
-      <line x1="44" y1="213" x2="224" y2="213" stroke="url(#shieldBorder)" stroke-opacity="0.6"/>
+        <line x1="44" y1="181" x2="224" y2="181" stroke="url(#shieldBorder)" stroke-opacity="0.8"/>
+        <text x="134" y="203" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="900" letter-spacing="2.2">{esc(CARD_NAME)}</text>
+        <line x1="44" y1="213" x2="224" y2="213" stroke="url(#shieldBorder)" stroke-opacity="0.6"/>
 
-      <line x1="134" y1="222" x2="134" y2="294" stroke="#FFFFFF" stroke-opacity="0.3"/>
+        <line x1="134" y1="222" x2="134" y2="294" stroke="#FFFFFF" stroke-opacity="0.3"/>
 
-      <text x="64" y="238" fill="{WHITE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">94</text>
-      <text x="88" y="238" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">PYT</text>
-      <text x="148" y="238" fill="{WHITE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">92</text>
-      <text x="172" y="238" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">API</text>
+        <text x="64" y="238" fill="{WHITE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">94</text>
+        <text x="88" y="238" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">PYT</text>
+        <text x="148" y="238" fill="{WHITE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">92</text>
+        <text x="172" y="238" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">API</text>
 
-      <text x="64" y="263" fill="{ICE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">91</text>
-      <text x="88" y="263" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">AIM</text>
-      <text x="148" y="263" fill="{ICE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">90</text>
-      <text x="172" y="263" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">WEB</text>
+        <text x="64" y="263" fill="{ICE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">91</text>
+        <text x="88" y="263" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">AIM</text>
+        <text x="148" y="263" fill="{ICE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">90</text>
+        <text x="172" y="263" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">WEB</text>
 
-      <text x="64" y="288" fill="{PRISM_VIOLET}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">89</text>
-      <text x="88" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">SQL</text>
-      <text x="148" y="288" fill="{LIVE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">95</text>
-      <text x="172" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">DSA</text>
+        <text x="64" y="288" fill="{PRISM_VIOLET}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">89</text>
+        <text x="88" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">SQL</text>
+        <text x="148" y="288" fill="{LIVE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">95</text>
+        <text x="172" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">DSA</text>
 
-      <polygon points="-90,18 -5,18 -80,332 -165,332" fill="url(#cardSheen)">
-        <animateTransform attributeName="transform" type="translate" values="0,0; 450,0" dur="3.6s" repeatCount="indefinite"/>
-      </polygon>
+        <polygon points="-90,18 -5,18 -80,332 -165,332" fill="url(#cardSheen)">
+          <animateTransform attributeName="transform" type="translate" values="0,0; 450,0" dur="3.6s" repeatCount="indefinite"/>
+        </polygon>
+      </g>
+      <path d="{shield_path}" fill="none" stroke="url(#shieldBorder)" stroke-width="2.6"/>
+      {diamond_flare(226, 42, 9.5, "2.5s", "0.2s")}
+      {diamond_flare(40, 260, 8, "3.1s", "1.1s", "#BAE6FD")}
     </g>
-    <path d="{shield_path}" fill="none" stroke="url(#shieldBorder)" stroke-width="2.6"/>
-    {diamond_flare(226, 42, 9.5, "2.5s", "0.2s")}
-    {diamond_flare(40, 260, 8, "3.1s", "1.1s", "#BAE6FD")}
 
+    <!-- TOP-MIDDLE: LIVE GITHUB STATS -->
     <rect x="264" y="22" width="298" height="148" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
     <text x="282" y="48" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">GITHUB STATS</text>
 
@@ -1037,8 +1085,8 @@ def build_stats_dashboard(stats):
     <text x="294" y="99" fill="{WHITE}" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="900">{stats['repos']}</text>
 
     <rect x="418" y="62" width="126" height="44" rx="9" fill="{CARD_INNER}" stroke="{BORDER}"/>
-    <text x="430" y="81" fill="{MUTED}" font-family="Consolas, monospace" font-size="10">RECENT OPS</text>
-    <text x="430" y="99" fill="{DIAMOND}" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="900">{stats['recent_ops']}</text>
+    <text x="430" y="81" fill="{MUTED}" font-family="Consolas, monospace" font-size="10">PROJECT COMMITS</text>
+    <text x="430" y="99" fill="{DIAMOND}" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="900">{stats['total_commits']}</text>
 
     <rect x="282" y="114" width="126" height="44" rx="9" fill="{CARD_INNER}" stroke="{BORDER}"/>
     <text x="294" y="133" fill="{MUTED}" font-family="Consolas, monospace" font-size="10">TOTAL STARS</text>
@@ -1048,24 +1096,24 @@ def build_stats_dashboard(stats):
     <text x="430" y="133" fill="{MUTED}" font-family="Consolas, monospace" font-size="10">FOLLOWERS</text>
     <text x="430" y="151" fill="{LIVE}" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="900">{stats['followers']}</text>
 
+    <!-- TOP-RIGHT: TOP LANGUAGES -->
     <rect x="578" y="22" width="298" height="148" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
     <text x="596" y="48" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">TOP LANGUAGES</text>
     {''.join(lang_bars)}
 
-    <rect x="264" y="184" width="612" height="138" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
-    <text x="284" y="210" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">ACTIVITY PULSE</text>
-    <text x="856" y="210" text-anchor="end" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="10">Auto-Synced Daily</text>
+    <!-- BOTTOM-RIGHT: LIVE PROJECT COMMITS BREAKDOWN -->
+    <rect x="264" y="184" width="612" height="170" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
+    <text x="284" y="210" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">PROJECT COMMITS</text>
+    <circle cx="718" cy="206" r="3.5" fill="{LIVE}">
+      <animate attributeName="opacity" values="1;0.2;1" dur="1.5s" repeatCount="indefinite"/>
+    </circle>
+    <text x="856" y="210" text-anchor="end" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="10">Synced {esc(stats['updated_utc'])}</text>
+    <line x1="284" y1="220" x2="856" y2="220" stroke="{BORDER}"/>
 
-    <line x1="284" y1="242" x2="856" y2="242" stroke="{BORDER}" stroke-dasharray="3,4"/>
-    <line x1="284" y1="274" x2="856" y2="274" stroke="{BORDER}" stroke-dasharray="3,4"/>
-    <line x1="284" y1="304" x2="856" y2="304" stroke="{BORDER}"/>
-
-    <polygon points="{area_d}" fill="url(#pulseFill)"/>
-    <polyline points="{line_d}" fill="none" stroke="url(#shieldBorder)" stroke-width="2.4" stroke-linejoin="round"/>
-    {nodes_svg}
+    {''.join(commit_rows_svg)}
   </g>
 
-  <polygon points="22,3 878,3 897,22 897,324 878,343 22,343 3,324 3,22" fill="none" stroke="url(#shieldBorder)" stroke-opacity="0.65" stroke-width="1.6"/>
+  <polygon points="22,3 878,3 897,22 897,356 878,375 22,375 3,356 3,22" fill="none" stroke="url(#shieldBorder)" stroke-opacity="0.65" stroke-width="1.6"/>
 </svg>"""
     (ASSETS_DIR / "stats-dashboard.svg").write_text(svg, encoding="utf-8")
 
@@ -1103,4 +1151,4 @@ if __name__ == "__main__":
     build_tech_honeycomb()
     build_stats_dashboard(stats)
     build_footer()
-    print("✓ Clean Prismatic Diamond SVGs with 5 Domain Clusters generated!")
+    print("✓ Zero-overlap Tech Stack & Live Project Commits SVGs generated!")

@@ -1,29 +1,36 @@
-name: Update Animated Profile SVGs
+name: Auto-Update Profile Stats & Commits
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
-  workflow_dispatch:
+    - cron: "0 */2 * * *" # Runs automatically every 2 hours
+  workflow_dispatch:       # Adds a 1-click "Run workflow" button in Actions tab
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  update-profile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Regenerate SVGs
+
+      - name: Install Pillow for fast image embedding
+        run: pip install pillow
+
+      - name: Regenerate SVGs with live GitHub commits
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python generate_profile.py
-      - name: Commit updated assets
+
+      - name: Commit and push if updated
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
           git add assets/
-          git diff --staged --quiet || git commit -m "chore: refresh live profile telemetry SVGs"
-          git push
+          git diff --cached --quiet || (git commit -m "chore: sync live project commits" && git push)

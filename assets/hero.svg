@@ -13,7 +13,6 @@
       <stop offset="100%" stop-color="#020409" stop-opacity="0"/>
     </radialGradient>
 
-    <!-- ANIMATED COLOR-CHANGING SHINY NAME GRADIENT -->
     <linearGradient id="prismNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF">
         <animate attributeName="stop-color" values="#FFFFFF;#38BDF8;#C084FC;#F472B6;#FDE68A;#FFFFFF" dur="6s" repeatCount="indefinite"/>
@@ -29,7 +28,6 @@
       </stop>
     </linearGradient>
 
-    <!-- SPECULAR DIAMOND SHINE SWEEP ACROSS NAME -->
     <linearGradient id="nameShineOverlay" x1="-30%" y1="0%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -108,16 +106,12 @@
     <g opacity="0.9"><circle cx="118" cy="124" r="2.4" fill="#38BDF8" opacity="0.32"/><polygon points="114.85,120.85 118,122.74 121.15,120.85 119.26,124 121.15,127.15 118,125.26 114.85,127.15 116.74,124" fill="#E0F2FE" opacity="0.5"/><polygon points="118,117 119.26,122.74 125,124 119.26,125.26 118,131 116.74,125.26 111,124 116.74,122.74" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.2s" begin="1.7s" repeatCount="indefinite"/></g>
     <g opacity="0.9"><circle cx="790" cy="128" r="2.6" fill="#38BDF8" opacity="0.32"/><polygon points="786.625,124.625 790,126.65 793.375,124.625 791.35,128 793.375,131.375 790,129.35 786.625,131.375 788.65,128" fill="#E0F2FE" opacity="0.5"/><polygon points="790,120.5 791.35,126.65 797.5,128 791.35,129.35 790,135.5 788.65,129.35 782.5,128 788.65,126.65" fill="#E0F2FE"/><animate attributeName="opacity" values="0.15;1;0.15" dur="2.8s" begin="0.2s" repeatCount="indefinite"/></g>
 
-    <!-- COLOR-CHANGING SHINY NAME ONLY -->
     <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" filter="url(#nameGlow)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
     <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.9" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
     <text x="450" y="114" text-anchor="middle" fill="url(#nameShineOverlay)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">SARTHAK POOJARY</text>
 
-    <!-- Refracted Divider -->
     <line x1="200" y1="138" x2="700" y2="138" stroke="url(#diamondRim)" stroke-width="1.8" stroke-opacity="0.9"/>
-
-    <!-- Subtitle: FULL-STACK • AI-ML • DSA -->
-    <text x="450" y="174" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="800" letter-spacing="4">FULL-STACK • AI • DSA • ML/DL</text>
+    <text x="450" y="174" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="800" letter-spacing="4">FULL-STACK  •  AI-ML  •  DSA</text>
   </g>
 
   <polygon points="28,3 872,3 897,28 897,196 872,221 28,221 3,196 3,28" fill="none" stroke="url(#diamondRim)" stroke-width="2.2"/>

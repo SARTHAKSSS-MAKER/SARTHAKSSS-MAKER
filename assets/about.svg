@@ -37,7 +37,6 @@
     <text x="40" y="52" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="2.4">ABOUT ME</text>
     <line x1="40" y1="64" x2="245" y2="64" stroke="url(#abtRim)" stroke-width="2"/>
 
-    <!-- Simple Human Write-Up -->
     <text x="40" y="98" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">Hi, I'm Sarthak. I enjoy building full-stack web apps, clean Python</text>
     <text x="40" y="120" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">backends, and practical AI &amp; computer vision tools people can actually use.</text>
 
@@ -48,7 +47,6 @@
 
     <text x="40" y="222" fill="#E0F2FE" font-family="Consolas, monospace" font-size="13" font-style="italic" font-weight="700">“I like building things that actually run live, not just sit in folders.”</text>
 
-    <!-- Crystal Glass Shutter Portrait -->
     <polygon points="675,29 847,29 867,49 867,219 847,239 675,239 655,219 655,49" fill="#060B16" stroke="url(#abtRim)" stroke-width="2"/>
 
     <g clip-path="url(#portraitDiamond)">
