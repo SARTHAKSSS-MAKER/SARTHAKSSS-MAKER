@@ -10,7 +10,7 @@
 
 <br/><br/>
 
-<!-- FEATURED LIVE PROJECTS (DIRECT WEBSITE LINKS) -->
+<!-- FEATURED LIVE PROJECTS (CLICK DIRECTLY TO LIVE WEBSITES) -->
 <table>
   <tr>
     <td width="50%" align="center">
@@ -53,22 +53,6 @@
 <!-- DAILY QUOTE FOOTER -->
 <img src="assets/footer.svg?v=3" width="100%" alt="Builder Quote" />
 
-<br/>
-
-<!-- DIAMOND CONTACT & SOCIAL DOCK -->
-<p>
-  <a href="https://www.linkedin.com/in/sarthak-poojary-00990434b" target="_blank">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-070C17?style=for-the-badge&logo=linkedin&logoColor=7DD3FC&labelColor=03050A" alt="LinkedIn" />
-  </a>
-  <a href="https://wa.me/918766073743" target="_blank">
-    <img src="https://img.shields.io/badge/WhatsApp_%2F_Call-%2B91_8766073743-070C17?style=for-the-badge&logo=whatsapp&logoColor=34D399&labelColor=03050A" alt="WhatsApp & Phone" />
-  </a>
-  <a href="mailto:sarthakpoojary2005@gmail.com">
-    <img src="https://img.shields.io/badge/Email-sarthakpoojary2005%40gmail.com-070C17?style=for-the-badge&logo=gmail&logoColor=E0F2FE&labelColor=03050A" alt="Email" />
-  </a>
-  <a href="https://www.chess.com/member/Sarthak1132005" target="_blank">
-    <img src="https://img.shields.io/badge/Chess.com-Sarthak1132005-070C17?style=for-the-badge&logo=chessdotcom&logoColor=C084FC&labelColor=03050A" alt="Chess.com" />
-  </a>
-</p>
+<!-- SOCIALS & CONTACT BAR WILL GO RIGHT HERE AT THE BOTTOM -->
 
 </div>
