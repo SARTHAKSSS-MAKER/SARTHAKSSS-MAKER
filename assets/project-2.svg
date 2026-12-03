@@ -1,14 +1,14 @@
 <svg width="440" height="178" viewBox="0 0 440 178" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="pBg1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0E1930"/>
-      <stop offset="55%" stop-color="#070D1B"/>
-      <stop offset="100%" stop-color="#0C172B"/>
+      <stop offset="0%" stop-color="#1A1A1F" stop-opacity="0.74"/>
+      <stop offset="55%" stop-color="#0B0B0E" stop-opacity="0.68"/>
+      <stop offset="100%" stop-color="#17171C" stop-opacity="0.74"/>
     </linearGradient>
     <linearGradient id="pRim1" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
-      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.65"/>
-      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#A1A1AA" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.8"/>
     </linearGradient>
     <linearGradient id="pSheen1" x1="0%" y1="0%" x2="100%" y2="20%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -22,7 +22,7 @@
 
   <g clip-path="url(#pClip1)">
     <rect width="440" height="178" fill="url(#pBg1)"/>
-    <polygon points="340,0 440,0 440,74 390,46" fill="#E0F2FE" fill-opacity="0.075" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.8"/>
+    <polygon points="340,0 440,0 440,74 390,46" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.8"/>
     <polygon points="390,46 440,0 440,42" fill="#FFFFFF" fill-opacity="0.09"/>
 
     <polygon points="-140,0 -40,0 -100,178 -200,178" fill="url(#pSheen1)">
@@ -32,21 +32,21 @@
     <rect x="24" y="3" width="142" height="3.2" fill="url(#pRim1)"/>
 
     <text x="24" y="39" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="900">NutriTrack — Meal &amp; Macro Tracker</text>
-    <text x="24" y="63" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Scan food photos or type what you ate to get</text>
-    <text x="24" y="81" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">instant calories, protein, and daily macro logs.</text>
+    <text x="24" y="63" fill="#D4D4D8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Scan food photos or type what you ate to get</text>
+    <text x="24" y="81" fill="#D4D4D8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">instant calories, protein, and daily macro logs.</text>
 
-    <rect x="24" y="96" width="58" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="53.0" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text><rect x="90" y="96" width="67" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="123.5" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">FastAPI</text><rect x="165" y="96" width="88" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="209.0" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Gemini API</text><rect x="261" y="96" width="60" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="291.0" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Vercel</text>
+    <rect x="24" y="96" width="58" height="24" rx="5" fill="#18181B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.28"/><text x="53.0" y="112" text-anchor="middle" fill="#F4F4F5" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text><rect x="90" y="96" width="67" height="24" rx="5" fill="#18181B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.28"/><text x="123.5" y="112" text-anchor="middle" fill="#F4F4F5" font-family="Consolas, monospace" font-size="10.5" font-weight="600">FastAPI</text><rect x="165" y="96" width="88" height="24" rx="5" fill="#18181B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.28"/><text x="209.0" y="112" text-anchor="middle" fill="#F4F4F5" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Gemini API</text><rect x="261" y="96" width="60" height="24" rx="5" fill="#18181B" fill-opacity="0.72" stroke="#FFFFFF" stroke-opacity="0.28"/><text x="291.0" y="112" text-anchor="middle" fill="#F4F4F5" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Vercel</text>
 
     <circle cx="30" cy="149" r="4.8" fill="#FACC15"/>
-    <text x="42" y="153" fill="#F8FAFC" font-family="Consolas, monospace" font-size="11.5" font-weight="700">JavaScript</text>
+    <text x="42" y="153" fill="#F4F4F5" font-family="Consolas, monospace" font-size="11.5" font-weight="700">JavaScript</text>
 
-    <rect x="272" y="135" width="144" height="28" rx="14" fill="#062920" stroke="#10B981" stroke-width="1.2"/>
+    <rect x="272" y="135" width="144" height="28" rx="14" fill="#0B1F19" stroke="#10B981" stroke-width="1.2"/>
     <circle cx="288" cy="149" r="4.2" fill="#10B981">
       <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
     </circle>
     <text x="352" y="153" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, monospace" font-size="10.5" font-weight="800">LIVE WEBSITE →</text>
 
-    <g opacity="0.9"><circle cx="416" cy="22" r="2.3" fill="#38BDF8" opacity="0.32"/><polygon points="413.075,19.075 416,20.83 418.925,19.075 417.17,22 418.925,24.925 416,23.17 413.075,24.925 414.83,22" fill="#E0F2FE" opacity="0.5"/><polygon points="416,15.5 417.17,20.83 422.5,22 417.17,23.17 416,28.5 414.83,23.17 409.5,22 414.83,20.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.75s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="416" cy="22" r="2.3" fill="#FFFFFF" opacity="0.28"/><polygon points="413.075,19.075 416,20.83 418.925,19.075 417.17,22 418.925,24.925 416,23.17 413.075,24.925 414.83,22" fill="#E4E4E7" opacity="0.5"/><polygon points="416,15.5 417.17,20.83 422.5,22 417.17,23.17 416,28.5 414.83,23.17 409.5,22 414.83,20.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.75s" repeatCount="indefinite"/></g>
   </g>
 
   <polygon points="18,3 422,3 437,18 437,160 422,175 18,175 3,160 3,18" fill="none" stroke="url(#pRim1)" stroke-opacity="0.72" stroke-width="1.5"/>
