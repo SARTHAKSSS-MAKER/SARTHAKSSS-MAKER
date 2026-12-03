@@ -22,35 +22,31 @@
 
   <g clip-path="url(#pClip0)">
     <rect width="440" height="178" fill="url(#pBg0)"/>
-    <!-- Corner Diamond Facet -->
     <polygon points="340,0 440,0 440,74 390,46" fill="#E0F2FE" fill-opacity="0.075" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.8"/>
     <polygon points="390,46 440,0 440,42" fill="#FFFFFF" fill-opacity="0.09"/>
 
-    <!-- Animated Specular Glint Across Card -->
     <polygon points="-140,0 -40,0 -100,178 -200,178" fill="url(#pSheen0)">
       <animateTransform attributeName="transform" type="translate" values="0,0; 760,0" dur="4.6s" begin="0.00s" repeatCount="indefinite"/>
     </polygon>
 
-    <!-- Top Platinum Bar -->
     <rect x="24" y="3" width="142" height="3.2" fill="url(#pRim0)"/>
 
-    <text x="24" y="39" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="900">NEXRA — AI Fraud Detection</text>
-    <text x="24" y="63" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Real-time financial risk engine with ML scoring,</text>
-    <text x="24" y="81" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">batch CSV scanning &amp; Neon PostgreSQL persistence.</text>
+    <text x="24" y="39" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="900">NEXRA — Fraud Risk Detection</text>
+    <text x="24" y="63" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">Checks financial transactions for fraud using ML,</text>
+    <text x="24" y="81" fill="#CBD5E1" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5">with CSV batch uploads and Neon DB history.</text>
 
     <rect x="24" y="96" width="67" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="57.5" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">FastAPI</text><rect x="99" y="96" width="58" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="128.0" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">React</text><rect x="165" y="96" width="102" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="216.0" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Scikit-Learn</text><rect x="275" y="96" width="67" height="24" rx="5" fill="#0B1528" stroke="#BAE6FD" stroke-opacity="0.32"/><text x="308.5" y="112" text-anchor="middle" fill="#F8FAFC" font-family="Consolas, monospace" font-size="10.5" font-weight="600">Neon DB</text>
 
     <circle cx="30" cy="149" r="4.8" fill="#38BDF8"/>
     <text x="42" y="153" fill="#F8FAFC" font-family="Consolas, monospace" font-size="11.5" font-weight="700">Python</text>
 
-    <!-- Glowing LIVE WEBSITE Pill -->
     <rect x="272" y="135" width="144" height="28" rx="14" fill="#062920" stroke="#10B981" stroke-width="1.2"/>
     <circle cx="288" cy="149" r="4.2" fill="#10B981">
       <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
     </circle>
     <text x="352" y="153" text-anchor="middle" fill="#FFFFFF" font-family="Consolas, monospace" font-size="10.5" font-weight="800">LIVE WEBSITE →</text>
 
-    <g opacity="0.9"><circle cx="416" cy="22" r="2.3" fill="#38BDF8" opacity="0.35"/><polygon points="413.075,19.075 416,20.83 418.925,19.075 417.17,22 418.925,24.925 416,23.17 413.075,24.925 414.83,22" fill="#E0F2FE" opacity="0.55"/><polygon points="416,15.5 417.17,20.83 422.5,22 417.17,23.17 416,28.5 414.83,23.17 409.5,22 414.83,20.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.00s" repeatCount="indefinite"/></g>
+    <g opacity="0.9"><circle cx="416" cy="22" r="2.3" fill="#38BDF8" opacity="0.32"/><polygon points="413.075,19.075 416,20.83 418.925,19.075 417.17,22 418.925,24.925 416,23.17 413.075,24.925 414.83,22" fill="#E0F2FE" opacity="0.5"/><polygon points="416,15.5 417.17,20.83 422.5,22 417.17,23.17 416,28.5 414.83,23.17 409.5,22 414.83,20.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.00s" repeatCount="indefinite"/></g>
   </g>
 
   <polygon points="18,3 422,3 437,18 437,160 422,175 18,175 3,160 3,18" fill="none" stroke="url(#pRim0)" stroke-opacity="0.72" stroke-width="1.5"/>

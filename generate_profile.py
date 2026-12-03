@@ -9,16 +9,14 @@ import urllib.request
 from pathlib import Path
 
 # ==========================================
-# 1. PROFILE CONFIG — PRISMATIC DIAMOND EDITION
+# 1. PROFILE CONFIG — CLEAN PRISMATIC DIAMOND EDITION
 # ==========================================
 USERNAME = "sarthaksss-maker"
 FULL_NAME = "SARTHAK POOJARY"
 CARD_NAME = "S. POOJARY"
-EYEBROW = "BUILD  ◆  SHIP  ◆  SCALE"
-SUBTITLE = "FULL-STACK  •  APPLIED AI  •  COMPUTER VISION"
-MOTTO = "Don't just build demos. Ship real systems."
+SUBTITLE = "FULL-STACK • AI • DSA • ML/DL"
+MOTTO = "I like building things that actually run live, not just sit in folders."
 
-# High-Contrast Diamond Palette
 BG = "#03050A"
 CARD_BG = "#070C17"
 CARD_INNER = "#0B1324"
@@ -29,74 +27,117 @@ SILVER = "#CBD5E1"
 DIAMOND = "#E0F2FE"
 ICE = "#38BDF8"
 PRISM_VIOLET = "#C084FC"
-PRISM_PINK = "#F472B6"
 LIVE = "#10B981"
 MUTED = "#94A3B8"
 
 PROJECTS = [
     {
         "file": "project-1.svg",
-        "title": "NEXRA — AI Fraud Detection",
-        "desc1": "Real-time financial risk engine with ML scoring,",
-        "desc2": "batch CSV scanning & Neon PostgreSQL persistence.",
+        "title": "NEXRA — Fraud Risk Detection",
+        "desc1": "Checks financial transactions for fraud using ML,",
+        "desc2": "with CSV batch uploads and Neon DB history.",
         "tags": ["FastAPI", "React", "Scikit-Learn", "Neon DB"],
         "lang": "Python",
         "lang_color": "#38BDF8",
     },
     {
         "file": "project-2.svg",
-        "title": "NutriTrack — AI Nutrition Engine",
-        "desc1": "Multimodal Vision AI & Quick Text meal scanner",
-        "desc2": "for instant calorie and daily macro tracking.",
+        "title": "NutriTrack — Meal & Macro Tracker",
+        "desc1": "Scan food photos or type what you ate to get",
+        "desc2": "instant calories, protein, and daily macro logs.",
         "tags": ["React", "FastAPI", "Gemini API", "Vercel"],
         "lang": "JavaScript",
         "lang_color": "#FACC15",
     },
     {
         "file": "project-3.svg",
-        "title": "ResumeIQ — AI Resume Analyzer",
-        "desc1": "Automated ATS scorer, job-role predictor, and",
-        "desc2": "instant PDF diagnostic report generator.",
-        "tags": ["Django", "Gemini API", "PostgreSQL", "Render"],
+        "title": "ResumeIQ — Resume & ATS Checker",
+        "desc1": "Upload a resume to check ATS score, skill gaps,",
+        "desc2": "role fit, and export a clean feedback report.",
+        "tags": ["Python", "Django", "Gemini API", "PostgreSQL"],
         "lang": "Python",
         "lang_color": "#38BDF8",
     },
     {
         "file": "project-4.svg",
-        "title": "CanteenPro — Smart Canteen App",
-        "desc1": "Live digital menu, fast queue-free ordering,",
-        "desc2": "and real-time kitchen order management portal.",
-        "tags": ["Full-Stack", "Live Orders", "Cloud DB", "Render"],
-        "lang": "Full-Stack",
+        "title": "CanteenPro — Smart Canteen Ordering",
+        "desc1": "Digital menu and fast food ordering app built",
+        "desc2": "to cut canteen queues with live order tracking.",
+        "tags": ["Python", "Flask", "HTML / CSS", "SQLite"],
+        "lang": "Python",
         "lang_color": "#34D399",
     },
 ]
 
-# Diamond Honeycomb Matrix (No Horizontal Scrolling)
-HONEYCOMB_ROWS = [
-    [
-        ("Python", "#38BDF8"),
-        ("FastAPI", "#2DD4BF"),
-        ("Django", "#34D399"),
-        ("React", "#60A5FA"),
-        ("Vite", "#C084FC"),
-        ("JavaScript", "#FDE047"),
-    ],
-    [
-        ("Tailwind", "#38BDF8"),
-        ("Three.js", "#FFFFFF"),
-        ("PostgreSQL", "#60A5FA"),
-        ("Neon DB", "#4ADE80"),
-        ("SQLite", "#93C5FD"),
-    ],
-    [
-        ("Scikit-Learn", "#FB923C"),
-        ("YOLOv8", "#E879F9"),
-        ("OpenCV", "#4ADE80"),
-        ("Gemini API", "#7DD3FC"),
-        ("Vercel", "#FFFFFF"),
-        ("Render", "#5EEAD4"),
-    ],
+# 5 Clustered Tech Domains (Exact Stack + Custom Vector Icons)
+DOMAIN_CLUSTERS = [
+    {
+        "title": "FRONTEND & STYLING",
+        "accent": "#38BDF8",
+        "cx": 235,
+        "cy": 168,
+        "items": [
+            ("React", "react", "#38BDF8"),
+            ("Vite", "vite", "#C084FC"),
+            ("JavaScript", "js", "#FACC15"),
+            ("HTML5", "html", "#FB923C"),
+            ("CSS3", "css", "#60A5FA"),
+            ("Tailwind", "tailwind", "#2DD4BF"),
+            ("Three.js", "three", "#FFFFFF"),
+        ],
+    },
+    {
+        "title": "BACKEND & FRAMEWORKS",
+        "accent": "#34D399",
+        "cx": 665,
+        "cy": 168,
+        "items": [
+            ("Python", "python", "#38BDF8"),
+            ("FastAPI", "fastapi", "#2DD4BF"),
+            ("Django", "django", "#34D399"),
+            ("Flask", "flask", "#E2E8F0"),
+            ("REST APIs", "api", "#7DD3FC"),
+        ],
+    },
+    {
+        "title": "DATABASES",
+        "accent": "#60A5FA",
+        "cx": 165,
+        "cy": 412,
+        "items": [
+            ("PostgreSQL", "pg", "#60A5FA"),
+            ("MySQL", "mysql", "#38BDF8"),
+            ("Neon DB", "neon", "#4ADE80"),
+            ("SQLite", "sqlite", "#93C5FD"),
+        ],
+    },
+    {
+        "title": "AI / ML & VISION",
+        "accent": "#C084FC",
+        "cx": 450,
+        "cy": 412,
+        "items": [
+            ("Gemini API", "gemini", "#7DD3FC"),
+            ("Scikit-Learn", "sklearn", "#FB923C"),
+            ("YOLOv8", "yolo", "#E879F9"),
+            ("OpenCV", "opencv", "#4ADE80"),
+            ("Pandas", "pandas", "#A78BFA"),
+            ("NumPy", "numpy", "#38BDF8"),
+        ],
+    },
+    {
+        "title": "DEPLOY & TOOLS",
+        "accent": "#F8FAFC",
+        "cx": 735,
+        "cy": 412,
+        "items": [
+            ("Vercel", "vercel", "#FFFFFF"),
+            ("Render", "render", "#5EEAD4"),
+            ("Git", "git", "#F97316"),
+            ("GitHub", "github", "#E2E8F0"),
+            ("VS Code", "vscode", "#38BDF8"),
+        ],
+    },
 ]
 
 QUOTES = [
@@ -116,7 +157,6 @@ def esc(val: str) -> str:
 
 
 def diamond_flare(x, y, size=9, dur="2.8s", begin="0s", color="#FFFFFF"):
-    """Sharp 4-point diamond starburst glint with core glow."""
     s = size
     k = size * 0.18
     d = size * 0.45
@@ -130,33 +170,143 @@ def diamond_flare(x, y, size=9, dur="2.8s", begin="0s", color="#FFFFFF"):
     )
     return (
         f'<g opacity="0.9">'
-        f'<circle cx="{x}" cy="{y}" r="{size * 0.35:.1f}" fill="{ICE}" opacity="0.35"/>'
-        f'<polygon points="{diag}" fill="{DIAMOND}" opacity="0.55"/>'
+        f'<circle cx="{x}" cy="{y}" r="{size * 0.35:.1f}" fill="{ICE}" opacity="0.32"/>'
+        f'<polygon points="{diag}" fill="{DIAMOND}" opacity="0.5"/>'
         f'<polygon points="{pts}" fill="{color}"/>'
         f'<animate attributeName="opacity" values="0.15;1;0.15" dur="{dur}" begin="{begin}" repeatCount="indefinite"/>'
         f"</g>"
     )
 
 
-def cut_diamond_icon(cx, cy, scale=1.0, stroke="#FFFFFF"):
-    """Crisp faceted brilliant-cut diamond emblem."""
-    def p(dx, dy):
-        return f"{cx + dx * scale:.1f},{cy + dy * scale:.1f}"
-
+def render_tech_logo(kind: str, cx: float, cy: float, color: str) -> str:
+    """Crisp vector emblem centered at (cx, cy) inside each hexagon."""
+    x, y = cx, cy
+    if kind == "react":
+        return (
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.2" fill="{color}"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(60 {x:.1f} {y:.1f})"/>'
+            f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="10" ry="3.8" fill="none" stroke="{color}" stroke-width="1.2" transform="rotate(-60 {x:.1f} {y:.1f})"/>'
+        )
+    if kind == "vite":
+        return (
+            f'<polygon points="{x-8:.1f},{y-7:.1f} {x+8:.1f},{y-7:.1f} {x:.1f},{y+9:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<polyline points="{x+1:.1f},{y-5:.1f} {x-2:.1f},{y+1:.1f} {x+2:.1f},{y+1:.1f} {x-1:.1f},{y+7:.1f}" fill="none" stroke="#FACC15" stroke-width="1.4"/>'
+        )
+    if kind == "js":
+        return (
+            f'<rect x="{x-8:.1f}" y="{y-8:.1f}" width="16" height="16" rx="2.5" fill="{color}" fill-opacity="0.2" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+3.5:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9.5" font-weight="900">JS</text>'
+        )
+    if kind == "html":
+        return (
+            f'<polygon points="{x-7:.1f},{y-8:.1f} {x+7:.1f},{y-8:.1f} {x+5.5:.1f},{y+6:.1f} {x:.1f},{y+9:.1f} {x-5.5:.1f},{y+6:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<text x="{x:.1f}" y="{y+2.5:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="7.5" font-weight="900">&lt;/&gt;</text>'
+        )
+    if kind == "css":
+        return (
+            f'<polygon points="{x-7:.1f},{y-8:.1f} {x+7:.1f},{y-8:.1f} {x+5.5:.1f},{y+6:.1f} {x:.1f},{y+9:.1f} {x-5.5:.1f},{y+6:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<text x="{x:.1f}" y="{y+3:.1f}" text-anchor="middle" fill="{color}" font-family="Consolas, monospace" font-size="9.5" font-weight="900">#</text>'
+        )
+    if kind == "tailwind":
+        return (
+            f'<path d="M {x-9:.1f} {y-1:.1f} Q {x-4.5:.1f} {y-7:.1f} {x:.1f} {y-1:.1f} T {x+9:.1f} {y-1:.1f}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round"/>'
+            f'<path d="M {x-9:.1f} {y+4:.1f} Q {x-4.5:.1f} {y-2:.1f} {x:.1f} {y+4:.1f} T {x+9:.1f} {y+4:.1f}" fill="none" stroke="{color}" stroke-width="1.6" stroke-linecap="round"/>'
+        )
+    if kind == "three":
+        return (
+            f'<polygon points="{x:.1f},{y-9:.1f} {x+9:.1f},{y+7:.1f} {x-9:.1f},{y+7:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<polygon points="{x:.1f},{y-1:.1f} {x+4.5:.1f},{y+7:.1f} {x-4.5:.1f},{y+7:.1f}" fill="none" stroke="{color}" stroke-width="1.1"/>'
+        )
+    if kind == "python":
+        return (
+            f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="9" height="7" rx="2.5" fill="none" stroke="#38BDF8" stroke-width="1.4"/>'
+            f'<rect x="{x-2:.1f}" y="{y:.1f}" width="9" height="7" rx="2.5" fill="none" stroke="#FACC15" stroke-width="1.4"/>'
+        )
+    if kind == "fastapi":
+        return (
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8.5" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<polygon points="{x+1:.1f},{y-5:.1f} {x-3.5:.1f},{y+1:.1f} {x+0.5:.1f},{y+1:.1f} {x-1:.1f},{y+5.5:.1f} {x+3.5:.1f},{y-0.5:.1f} {x-0.5:.1f},{y-0.5:.1f}" fill="{color}"/>'
+        )
+    if kind == "django":
+        return (
+            f'<rect x="{x-8:.1f}" y="{y-8:.1f}" width="16" height="16" rx="3" fill="{color}" fill-opacity="0.18" stroke="{color}" stroke-width="1.3"/>'
+            f'<text x="{x:.1f}" y="{y+3.5:.1f}" text-anchor="middle" fill="{color}" font-family="Georgia, serif" font-size="9.5" font-weight="900">dj</text>'
+        )
+    if kind == "flask":
+        return (
+            f'<path d="M {x-3:.1f} {y-8:.1f} L {x+3:.1f} {y-8:.1f} M {x-2:.1f} {y-8:.1f} L {x-2:.1f} {y-3:.1f} L {x-7:.1f} {y+7:.1f} L {x+7:.1f} {y+7:.1f} L {x+2:.1f} {y-3:.1f} L {x+2:.1f} {y-8:.1f}" fill="none" stroke="{color}" stroke-width="1.3" stroke-linejoin="round"/>'
+        )
+    if kind == "api":
+        return (
+            f'<circle cx="{x-6:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>'
+            f'<circle cx="{x+6:.1f}" cy="{y-4:.1f}" r="2.2" fill="{color}"/>'
+            f'<circle cx="{x+6:.1f}" cy="{y+4:.1f}" r="2.2" fill="{color}"/>'
+            f'<line x1="{x-3.5:.1f}" y1="{y:.1f}" x2="{x+4:.1f}" y2="{y-4:.1f}" stroke="{color}" stroke-width="1.3"/>'
+            f'<line x1="{x-3.5:.1f}" y1="{y:.1f}" x2="{x+4:.1f}" y2="{y+4:.1f}" stroke="{color}" stroke-width="1.3"/>'
+        )
+    if kind in ("pg", "mysql", "neon", "sqlite"):
+        return (
+            f'<ellipse cx="{x:.1f}" cy="{y-5.5:.1f}" rx="7.5" ry="2.8" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<path d="M {x-7.5:.1f} {y-5.5:.1f} L {x-7.5:.1f} {y+5.5:.1f} A 7.5 2.8 0 0 0 {x+7.5:.1f} {y+5.5:.1f} L {x+7.5:.1f} {y-5.5:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<path d="M {x-7.5:.1f} {y:.1f} A 7.5 2.8 0 0 0 {x+7.5:.1f} {y:.1f}" fill="none" stroke="{color}" stroke-width="1.2"/>'
+        )
+    if kind == "gemini":
+        return (
+            f'<polygon points="{x:.1f},{y-9:.1f} {x+2.4:.1f},{y-2.4:.1f} {x+9:.1f},{y:.1f} {x+2.4:.1f},{y+2.4:.1f} {x:.1f},{y+9:.1f} {x-2.4:.1f},{y+2.4:.1f} {x-9:.1f},{y:.1f} {x-2.4:.1f},{y-2.4:.1f}" fill="{color}"/>'
+        )
+    if kind == "sklearn":
+        return (
+            f'<circle cx="{x-3:.1f}" cy="{y+2:.1f}" r="5" fill="none" stroke="#FB923C" stroke-width="1.4"/>'
+            f'<circle cx="{x+4:.1f}" cy="{y-3:.1f}" r="3.8" fill="none" stroke="#38BDF8" stroke-width="1.4"/>'
+        )
+    if kind == "yolo":
+        return (
+            f'<path d="M {x-8:.1f} {y-4:.1f} L {x-8:.1f} {y-8:.1f} L {x-4:.1f} {y-8:.1f} M {x+4:.1f} {y-8:.1f} L {x+8:.1f} {y-8:.1f} L {x+8:.1f} {y-4:.1f} M {x-8:.1f} {y+4:.1f} L {x-8:.1f} {y+8:.1f} L {x-4:.1f} {y+8:.1f} M {x+4:.1f} {y+8:.1f} L {x+8:.1f} {y+8:.1f} L {x+8:.1f} {y+4:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{color}"/>'
+        )
+    if kind == "opencv":
+        return (
+            f'<circle cx="{x:.1f}" cy="{y-4.5:.1f}" r="3.2" fill="none" stroke="#EF4444" stroke-width="1.5"/>'
+            f'<circle cx="{x-4.2:.1f}" cy="{y+3.2:.1f}" r="3.2" fill="none" stroke="#22C55E" stroke-width="1.5"/>'
+            f'<circle cx="{x+4.2:.1f}" cy="{y+3.2:.1f}" r="3.2" fill="none" stroke="#38BDF8" stroke-width="1.5"/>'
+        )
+    if kind in ("pandas", "numpy"):
+        return (
+            f'<rect x="{x-7:.1f}" y="{y-7:.1f}" width="14" height="14" rx="2.5" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<line x1="{x-2.3:.1f}" y1="{y-7:.1f}" x2="{x-2.3:.1f}" y2="{y+7:.1f}" stroke="{color}" stroke-width="1"/>'
+            f'<line x1="{x+2.3:.1f}" y1="{y-7:.1f}" x2="{x+2.3:.1f}" y2="{y+7:.1f}" stroke="{color}" stroke-width="1"/>'
+            f'<line x1="{x-7:.1f}" y1="{y:.1f}" x2="{x+7:.1f}" y2="{y:.1f}" stroke="{color}" stroke-width="1"/>'
+        )
+    if kind == "vercel":
+        return f'<polygon points="{x:.1f},{y-7.5:.1f} {x+8.5:.1f},{y+7:.1f} {x-8.5:.1f},{y+7:.1f}" fill="{color}"/>'
+    if kind == "render":
+        return (
+            f'<rect x="{x-7.5:.1f}" y="{y-7.5:.1f}" width="15" height="15" rx="3.5" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<circle cx="{x+2.5:.1f}" cy="{y-2.5:.1f}" r="2.4" fill="{color}"/>'
+        )
+    if kind == "git":
+        return (
+            f'<polygon points="{x:.1f},{y-8.5:.1f} {x+8.5:.1f},{y:.1f} {x:.1f},{y+8.5:.1f} {x-8.5:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+            f'<circle cx="{x:.1f}" cy="{y-3:.1f}" r="1.7" fill="{color}"/>'
+            f'<circle cx="{x:.1f}" cy="{y+3.5:.1f}" r="1.7" fill="{color}"/>'
+            f'<line x1="{x:.1f}" y1="{y-3:.1f}" x2="{x:.1f}" y2="{y+3.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
+        )
+    if kind == "github":
+        return (
+            f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="none" stroke="{color}" stroke-width="1.4"/>'
+            f'<path d="M {x-3:.1f} {y+7.5:.1f} L {x-3:.1f} {y+3:.1f} C {x-5.5:.1f} {y+3.5:.1f} {x-6:.1f} {y+1.5:.1f} {x-6:.1f} {y+1.5:.1f} M {x+3:.1f} {y+7.5:.1f} L {x+3:.1f} {y+3:.1f}" fill="none" stroke="{color}" stroke-width="1.3"/>'
+        )
+    # vscode default
     return (
-        f'<g stroke="{stroke}" stroke-width="1.2" stroke-linejoin="round">'
-        f'<polygon points="{p(-12,-8)} {p(12,-8)} {p(18,0)} {p(0,16)} {p(-18,0)}" fill="url(#gemFill)"/>'
-        f'<polygon points="{p(-12,-8)} {p(12,-8)} {p(6,0)} {p(-6,0)}" fill="#FFFFFF" fill-opacity="0.32"/>'
-        f'<polygon points="{p(-6,0)} {p(6,0)} {p(0,16)}" fill="#BAE6FD" fill-opacity="0.28"/>'
-        f'<line x1="{cx - 18*scale:.1f}" y1="{cy:.1f}" x2="{cx + 18*scale:.1f}" y2="{cy:.1f}" stroke-opacity="0.8"/>'
-        f'<line x1="{cx - 12*scale:.1f}" y1="{cy - 8*scale:.1f}" x2="{cx - 6*scale:.1f}" y2="{cy:.1f}" stroke-opacity="0.8"/>'
-        f'<line x1="{cx + 12*scale:.1f}" y1="{cy - 8*scale:.1f}" x2="{cx + 6*scale:.1f}" y2="{cy:.1f}" stroke-opacity="0.8"/>'
-        f"</g>"
+        f'<polygon points="{x+5:.1f},{y-8:.1f} {x+5:.1f},{y+8:.1f} {x-6:.1f},{y:.1f}" fill="none" stroke="{color}" stroke-width="1.4"/>'
+        f'<line x1="{x-6:.1f}" y1="{y-4.5:.1f}" x2="{x+5:.1f}" y2="{y+4.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
+        f'<line x1="{x-6:.1f}" y1="{y+4.5:.1f}" x2="{x+5:.1f}" y2="{y-4.5:.1f}" stroke="{color}" stroke-width="1.3"/>'
     )
 
 
 # ==========================================
-# 2. IMAGE LOADER (AUTO-OPTIMIZES IF PILLOW EXISTS)
+# 2. IMAGE LOADER
 # ==========================================
 def load_image_data_uri(candidates, target_size=380):
     for name in candidates:
@@ -260,41 +410,37 @@ def get_github_stats():
 
 
 # ==========================================
-# 4. HERO BANNER — TRUE CUT-DIAMOND + SHINY COLOR-CHANGING NAME
+# 4. HERO BANNER — CLEAN SHINY COLOR-CHANGING NAME ONLY
 # ==========================================
 def build_hero():
     flares = "\n    ".join(
         [
-            diamond_flare(74, 52, 12, "2.4s", "0s", "#FFFFFF"),
-            diamond_flare(172, 206, 9, "3.1s", "0.6s", "#BAE6FD"),
-            diamond_flare(288, 42, 8, "2.7s", "1.1s", "#E0F2FE"),
-            diamond_flare(616, 44, 8.5, "2.9s", "0.3s", "#F5D0FE"),
-            diamond_flare(824, 56, 13, "2.6s", "0.8s", "#FFFFFF"),
-            diamond_flare(746, 206, 9, "3.4s", "1.4s", "#BAE6FD"),
-            diamond_flare(118, 140, 7, "3.2s", "1.7s", "#FFFFFF"),
-            diamond_flare(790, 144, 7.5, "2.8s", "0.2s", "#E0F2FE"),
-            diamond_flare(450, 158, 8, "2.2s", "0.5s", "#FFFFFF"),
+            diamond_flare(74, 48, 12, "2.4s", "0s", "#FFFFFF"),
+            diamond_flare(172, 186, 9, "3.1s", "0.6s", "#BAE6FD"),
+            diamond_flare(288, 38, 8, "2.7s", "1.1s", "#E0F2FE"),
+            diamond_flare(616, 40, 8.5, "2.9s", "0.3s", "#F5D0FE"),
+            diamond_flare(824, 52, 13, "2.6s", "0.8s", "#FFFFFF"),
+            diamond_flare(746, 186, 9, "3.4s", "1.4s", "#BAE6FD"),
+            diamond_flare(118, 124, 7, "3.2s", "1.7s", "#FFFFFF"),
+            diamond_flare(790, 128, 7.5, "2.8s", "0.2s", "#E0F2FE"),
         ]
     )
 
-    # Faceted Crystal Shards in Left & Right Corners (Unmistakable Diamond Geometry)
     crystal_facets = """
-    <!-- Left Diamond Crystal Facets -->
-    <polygon points="0,0 185,0 92,88 0,130" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
-    <polygon points="0,0 92,88 0,58" fill="#FFFFFF" fill-opacity="0.09"/>
-    <polygon points="185,0 265,0 165,64 92,88" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
-    <polygon points="0,130 92,88 128,176 0,256" fill="#C084FC" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
-    <polygon points="0,256 128,176 238,256" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
+    <polygon points="0,0 185,0 92,78 0,115" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
+    <polygon points="0,0 92,78 0,50" fill="#FFFFFF" fill-opacity="0.09"/>
+    <polygon points="185,0 265,0 165,56 92,78" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
+    <polygon points="0,115 92,78 128,156 0,224" fill="#C084FC" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
+    <polygon points="0,224 128,156 238,224" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
 
-    <!-- Right Diamond Crystal Facets -->
-    <polygon points="900,0 715,0 808,88 900,130" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
-    <polygon points="900,0 808,88 900,58" fill="#FFFFFF" fill-opacity="0.09"/>
-    <polygon points="715,0 635,0 735,64 808,88" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
-    <polygon points="900,130 808,88 772,176 900,256" fill="#F472B6" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
-    <polygon points="900,256 772,176 662,256" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
+    <polygon points="900,0 715,0 808,78 900,115" fill="#E0F2FE" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.9"/>
+    <polygon points="900,0 808,78 900,50" fill="#FFFFFF" fill-opacity="0.09"/>
+    <polygon points="715,0 635,0 735,56 808,78" fill="#38BDF8" fill-opacity="0.055" stroke="#E0F2FE" stroke-opacity="0.16" stroke-width="0.8"/>
+    <polygon points="900,115 808,78 772,156 900,224" fill="#F472B6" fill-opacity="0.045" stroke="#BAE6FD" stroke-opacity="0.14" stroke-width="0.8"/>
+    <polygon points="900,224 772,156 662,224" fill="#E0F2FE" fill-opacity="0.06" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.8"/>
     """
 
-    svg = f"""<svg width="900" height="256" viewBox="0 0 900 256" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg width="900" height="224" viewBox="0 0 900 224" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#020409"/>
@@ -302,50 +448,40 @@ def build_hero():
       <stop offset="100%" stop-color="#03060E"/>
     </linearGradient>
 
-    <radialGradient id="diamondCore" cx="50%" cy="46%" r="54%">
+    <radialGradient id="diamondCore" cx="50%" cy="48%" r="54%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.20"/>
       <stop offset="35%" stop-color="#7DD3FC" stop-opacity="0.13"/>
       <stop offset="68%" stop-color="#A78BFA" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#020409" stop-opacity="0"/>
     </radialGradient>
 
-    <linearGradient id="gemFill" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.65"/>
-      <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.45"/>
-    </linearGradient>
-
-    <!-- ANIMATED COLOR-CHANGING PRISMATIC DIAMOND NAME GRADIENT -->
+    <!-- ANIMATED COLOR-CHANGING SHINY NAME GRADIENT -->
     <linearGradient id="prismNameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF">
-        <animate attributeName="stop-color" values="#FFFFFF;#38BDF8;#C084FC;#F472B6;#FDE68A;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+        <animate attributeName="stop-color" values="#FFFFFF;#38BDF8;#C084FC;#F472B6;#FDE68A;#FFFFFF" dur="6s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="28%" stop-color="#BAE6FD">
-        <animate attributeName="stop-color" values="#BAE6FD;#FFFFFF;#38BDF8;#C084FC;#F472B6;#BAE6FD" dur="6.5s" repeatCount="indefinite"/>
+      <stop offset="30%" stop-color="#BAE6FD">
+        <animate attributeName="stop-color" values="#BAE6FD;#FFFFFF;#38BDF8;#C084FC;#F472B6;#BAE6FD" dur="6s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="55%" stop-color="#FFFFFF">
-        <animate attributeName="stop-color" values="#FFFFFF;#E879F9;#FFFFFF;#38BDF8;#FFFFFF;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+      <stop offset="65%" stop-color="#FFFFFF">
+        <animate attributeName="stop-color" values="#FFFFFF;#E879F9;#FFFFFF;#38BDF8;#FFFFFF;#FFFFFF" dur="6s" repeatCount="indefinite"/>
       </stop>
-      <stop offset="80%" stop-color="#7DD3FC">
-        <animate attributeName="stop-color" values="#7DD3FC;#F472B6;#FDE68A;#FFFFFF;#38BDF8;#7DD3FC" dur="6.5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="100%" stop-color="#FFFFFF">
-        <animate attributeName="stop-color" values="#FFFFFF;#C084FC;#38BDF8;#FFFFFF;#F472B6;#FFFFFF" dur="6.5s" repeatCount="indefinite"/>
+      <stop offset="100%" stop-color="#7DD3FC">
+        <animate attributeName="stop-color" values="#7DD3FC;#C084FC;#38BDF8;#FFFFFF;#F472B6;#7DD3FC" dur="6s" repeatCount="indefinite"/>
       </stop>
     </linearGradient>
 
-    <!-- RAZOR-SHARP WHITE SHINE SWEEP ACROSS THE NAME -->
+    <!-- SPECULAR DIAMOND SHINE SWEEP ACROSS NAME -->
     <linearGradient id="nameShineOverlay" x1="-30%" y1="0%" x2="0%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="42%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98"/>
       <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <animate attributeName="x1" values="-40%;110%" dur="3.1s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="-10%;140%" dur="3.1s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-40%;110%" dur="3.0s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="-10%;140%" dur="3.0s" repeatCount="indefinite"/>
     </linearGradient>
 
-    <!-- ANIMATED DIAMOND FRAME BORDER -->
     <linearGradient id="diamondRim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFFFFF">
         <animate attributeName="stop-color" values="#FFFFFF;#7DD3FC;#E879F9;#FFFFFF" dur="5s" repeatCount="indefinite"/>
@@ -378,51 +514,43 @@ def build_hero():
       <path d="M 24 0 L 48 24 L 24 48 L 0 24 Z" fill="none" stroke="#E0F2FE" stroke-opacity="0.06" stroke-width="0.9"/>
     </pattern>
 
-    <!-- Chamfered Diamond-Cut Outer Shape -->
     <clipPath id="heroChamfer">
-      <polygon points="28,3 872,3 897,28 897,228 872,253 28,253 3,228 3,28"/>
+      <polygon points="28,3 872,3 897,28 897,196 872,221 28,221 3,196 3,28"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#heroChamfer)">
-    <rect width="900" height="256" fill="url(#heroBg)"/>
-    <rect width="900" height="256" fill="url(#diamondMesh)"/>
-    <rect width="900" height="256" fill="url(#diamondCore)"/>
+    <rect width="900" height="224" fill="url(#heroBg)"/>
+    <rect width="900" height="224" fill="url(#diamondMesh)"/>
+    <rect width="900" height="224" fill="url(#diamondCore)"/>
     {crystal_facets}
 
-    <!-- Sweeping Prismatic Light Beam -->
-    <polygon points="-240,0 -30,0 -130,256 -340,256" fill="url(#prismBeam)">
+    <polygon points="-240,0 -30,0 -130,224 -340,224" fill="url(#prismBeam)">
       <animateTransform attributeName="transform" type="translate" values="0,0; 1420,0" dur="4.4s" repeatCount="indefinite"/>
     </polygon>
 
     {flares}
 
-    <!-- Top Cut-Diamond Emblem + Eyebrow -->
-    {cut_diamond_icon(450, 34, 0.85)}
-    <text x="450" y="68" text-anchor="middle" fill="{DIAMOND}" font-family="Consolas, 'Fira Code', monospace" font-size="10.5" font-weight="700" letter-spacing="3">{esc(EYEBROW)}</text>
+    <!-- COLOR-CHANGING SHINY NAME ONLY -->
+    <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" filter="url(#nameGlow)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
+    <text x="450" y="114" text-anchor="middle" fill="url(#prismNameGrad)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.9" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
+    <text x="450" y="114" text-anchor="middle" fill="url(#nameShineOverlay)" font-family="'Segoe UI', system-ui, sans-serif" font-size="58" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
 
-    <!-- COLOR-CHANGING SHINY NAME (Glow Base + Prismatic Fill + Pure White Specular Sweep) -->
-    <text x="450" y="136" text-anchor="middle" fill="url(#prismNameGrad)" filter="url(#nameGlow)" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
-    <text x="450" y="136" text-anchor="middle" fill="url(#prismNameGrad)" stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="0.9" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
-    <text x="450" y="136" text-anchor="middle" fill="url(#nameShineOverlay)" font-family="'Segoe UI', system-ui, sans-serif" font-size="56" font-weight="900" letter-spacing="7">{esc(FULL_NAME)}</text>
+    <!-- Refracted Divider -->
+    <line x1="200" y1="138" x2="700" y2="138" stroke="url(#diamondRim)" stroke-width="1.8" stroke-opacity="0.9"/>
 
-    <!-- Refracted Divider Line -->
-    <line x1="170" y1="158" x2="730" y2="158" stroke="url(#diamondRim)" stroke-width="1.8" stroke-opacity="0.9"/>
-
-    <!-- Subtitle & Handle -->
-    <text x="450" y="192" text-anchor="middle" fill="{PLATINUM}" font-family="Consolas, 'Fira Code', monospace" font-size="12.5" font-weight="700" letter-spacing="3.2">{esc(SUBTITLE)}</text>
-    <text x="450" y="222" text-anchor="middle" fill="{DIAMOND}" fill-opacity="0.8" font-family="Consolas, monospace" font-size="11" letter-spacing="2.2">@{esc(USERNAME)}</text>
+    <!-- Subtitle: FULL-STACK • AI-ML • DSA -->
+    <text x="450" y="174" text-anchor="middle" fill="{PLATINUM}" font-family="Consolas, 'Fira Code', monospace" font-size="14" font-weight="800" letter-spacing="4">{esc(SUBTITLE)}</text>
   </g>
 
-  <!-- Double Diamond-Bevel Outer Frame -->
-  <polygon points="28,3 872,3 897,28 897,228 872,253 28,253 3,228 3,28" fill="none" stroke="url(#diamondRim)" stroke-width="2.2"/>
-  <polygon points="34,10 866,10 890,34 890,222 866,246 34,246 10,222 10,34" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
+  <polygon points="28,3 872,3 897,28 897,196 872,221 28,221 3,196 3,28" fill="none" stroke="url(#diamondRim)" stroke-width="2.2"/>
+  <polygon points="34,10 866,10 890,34 890,190 866,214 34,214 10,190 10,34" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
 </svg>"""
     (ASSETS_DIR / "hero.svg").write_text(svg, encoding="utf-8")
 
 
 # ==========================================
-# 5. ABOUT ME — UPGRADED CRYSTAL GLASS SHUTTER ILLUSION
+# 5. ABOUT ME — SIMPLE HUMAN WRITE-UP + CRYSTAL GLASS SHUTTER
 # ==========================================
 def build_about():
     real_uri = load_image_data_uri(
@@ -431,18 +559,17 @@ def build_about():
     )
 
     pills = [
-        ("B.E. Final Year", 40, 130),
-        ("FastAPI & Django", 182, 146),
-        ("React & Vision AI", 340, 148),
-        ("Cloud Systems", 500, 122),
+        ("Final-Year B.E. Student", 40, 174),
+        ("Full-Stack Web Apps", 226, 156),
+        ("Applied AI & ML", 394, 134),
+        ("DSA", 540, 68),
     ]
     pill_svg = "\n".join(
-        f'<polygon points="{x+8},146 {x+w-8},146 {x+w},154 {x+w},168 {x+w-8},176 {x+8},176 {x},168 {x},154" fill="#0A1324" stroke="#BAE6FD" stroke-opacity="0.5" stroke-width="1.1"/>'
-        f'<text x="{x + w/2}" y="165" text-anchor="middle" fill="{PLATINUM}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{esc(label)}</text>'
+        f'<polygon points="{x+8},148 {x+w-8},148 {x+w},156 {x+w},170 {x+w-8},178 {x+8},178 {x},170 {x},156" fill="#0A1324" stroke="#BAE6FD" stroke-opacity="0.5" stroke-width="1.1"/>'
+        f'<text x="{x + w/2}" y="167" text-anchor="middle" fill="{PLATINUM}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{esc(label)}</text>'
         for label, x, w in pills
     )
 
-    # 6 Sleek Crystal-Glass Diamond Shutters (stays open cleanly, flashes prismatic crystal glass)
     shutter_x0 = 662
     shutter_y0 = 36
     shutter_h = 196
@@ -507,33 +634,28 @@ def build_about():
 
   <g clip-path="url(#aboutChamfer)">
     <rect width="900" height="268" fill="url(#abtBg)"/>
-    <!-- Subtle Crystal Facet Corner -->
     <polygon points="0,0 140,0 60,72 0,90" fill="#E0F2FE" fill-opacity="0.05" stroke="#BAE6FD" stroke-opacity="0.14"/>
     <polygon points="900,268 780,268 850,200 900,175" fill="#7DD3FC" fill-opacity="0.06"/>
 
-    <!-- Section Title -->
     <text x="40" y="52" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="22" font-weight="900" letter-spacing="2.4">ABOUT ME</text>
     <line x1="40" y1="64" x2="245" y2="64" stroke="url(#abtRim)" stroke-width="2"/>
 
-    <!-- Bio -->
-    <text x="40" y="98" fill="{PLATINUM}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">End-to-end engineer building production web apps, FastAPI &amp; Django</text>
-    <text x="40" y="120" fill="{SILVER}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">backends, and live applied AI &amp; computer vision pipelines.</text>
+    <!-- Simple Human Write-Up -->
+    <text x="40" y="98" fill="{PLATINUM}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">Hi, I'm Sarthak. I enjoy building full-stack web apps, clean Python</text>
+    <text x="40" y="120" fill="{SILVER}" font-family="'Segoe UI', system-ui, sans-serif" font-size="14.5">backends, and practical AI &amp; computer vision tools people can actually use.</text>
 
     {pill_svg}
 
-    <!-- Motto -->
-    <text x="40" y="222" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="13.5" font-style="italic" font-weight="700">“{esc(MOTTO)}”</text>
+    <text x="40" y="222" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="13" font-style="italic" font-weight="700">“{esc(MOTTO)}”</text>
 
-    <!-- RIGHT: DIAMOND-CUT CRYSTAL GLASS SHUTTER FRAME -->
+    <!-- Crystal Glass Shutter Portrait -->
     <polygon points="675,29 847,29 867,49 867,219 847,239 675,239 655,219 655,49" fill="#060B16" stroke="url(#abtRim)" stroke-width="2"/>
 
     <g clip-path="url(#portraitDiamond)">
       {photo_layer}
-      <!-- Diagonal Diamond Light Sweep Over Portrait -->
       <polygon points="560,36 620,36 565,232 505,232" fill="url(#photoGlint)">
         <animateTransform attributeName="transform" type="translate" values="0,0; 460,0" dur="3.4s" repeatCount="indefinite"/>
       </polygon>
-      <!-- Crystal Glass Shutters -->
 {shutters_svg}
     </g>
 
@@ -547,8 +669,28 @@ def build_about():
 
 
 # ==========================================
-# 6. FEATURED PROJECTS — 2x2 DIAMOND-CUT LIVE WEBSITE CARDS
+# 6. PROJECTS SECTION HEADER + 4 LIVE WEBSITE CARDS
 # ==========================================
+def build_projects_header():
+    svg = f"""<svg width="900" height="64" viewBox="0 0 900 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="projHeadRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#BAE6FD" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="70%" stop-color="#C084FC" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <line x1="60" y1="32" x2="275" y2="32" stroke="url(#projHeadRim)" stroke-width="1.5"/>
+  <line x1="625" y1="32" x2="840" y2="32" stroke="url(#projHeadRim)" stroke-width="1.5"/>
+  <text x="450" y="39" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="21" font-weight="900" letter-spacing="3.2">MY WORKING PROJECTS</text>
+  {diamond_flare(275, 32, 7.5, "2.8s", "0.2s")}
+  {diamond_flare(625, 32, 7.5, "2.8s", "1.1s")}
+</svg>"""
+    (ASSETS_DIR / "projects-header.svg").write_text(svg, encoding="utf-8")
+
+
 def build_project_cards():
     for idx, p in enumerate(PROJECTS):
         x_tag = 24
@@ -586,16 +728,13 @@ def build_project_cards():
 
   <g clip-path="url(#pClip{idx})">
     <rect width="440" height="178" fill="url(#pBg{idx})"/>
-    <!-- Corner Diamond Facet -->
     <polygon points="340,0 440,0 440,74 390,46" fill="#E0F2FE" fill-opacity="0.075" stroke="#BAE6FD" stroke-opacity="0.22" stroke-width="0.8"/>
     <polygon points="390,46 440,0 440,42" fill="#FFFFFF" fill-opacity="0.09"/>
 
-    <!-- Animated Specular Glint Across Card -->
     <polygon points="-140,0 -40,0 -100,178 -200,178" fill="url(#pSheen{idx})">
       <animateTransform attributeName="transform" type="translate" values="0,0; 760,0" dur="4.6s" begin="{delay}" repeatCount="indefinite"/>
     </polygon>
 
-    <!-- Top Platinum Bar -->
     <rect x="24" y="3" width="142" height="3.2" fill="url(#pRim{idx})"/>
 
     <text x="24" y="39" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="16.5" font-weight="900">{esc(p['title'])}</text>
@@ -607,7 +746,6 @@ def build_project_cards():
     <circle cx="30" cy="149" r="4.8" fill="{p['lang_color']}"/>
     <text x="42" y="153" fill="{PLATINUM}" font-family="Consolas, monospace" font-size="11.5" font-weight="700">{esc(p['lang'])}</text>
 
-    <!-- Glowing LIVE WEBSITE Pill -->
     <rect x="272" y="135" width="144" height="28" rx="14" fill="#062920" stroke="{LIVE}" stroke-width="1.2"/>
     <circle cx="288" cy="149" r="4.2" fill="{LIVE}">
       <animate attributeName="opacity" values="1;0.2;1" dur="1.4s" repeatCount="indefinite"/>
@@ -623,7 +761,7 @@ def build_project_cards():
 
 
 # ==========================================
-# 7. TECH STACK — PRISMATIC DIAMOND HONEYCOMB MATRIX
+# 7. TECH STACK — 5 DOMAIN HONEYCOMB CLUSTERS WITH LOGOS
 # ==========================================
 def hex_points(cx, cy, r):
     pts = []
@@ -633,38 +771,69 @@ def hex_points(cx, cy, r):
     return " ".join(pts)
 
 
+def cluster_offsets(count: int):
+    """Tightly packed honeycomb cell offsets around (0, 0)."""
+    dx = 84
+    dy = 72
+    if count == 4:
+        return [(-dx / 2, -dy / 2), (dx / 2, -dy / 2), (-dx / 2, dy / 2), (dx / 2, dy / 2)]
+    if count == 5:
+        return [(-dx, -dy / 2), (0, -dy / 2), (dx, -dy / 2), (-dx / 2, dy / 2), (dx / 2, dy / 2)]
+    if count == 6:
+        return [(-dx, -dy / 2), (0, -dy / 2), (dx, -dy / 2), (-dx, dy / 2), (0, dy / 2), (dx, dy / 2)]
+    # 7 items: classic 2 - 3 - 2 honeycomb rosette
+    return [
+        (-dx / 2, -dy),
+        (dx / 2, -dy),
+        (-dx, 0),
+        (0, 0),
+        (dx, 0),
+        (-dx / 2, dy),
+        (dx / 2, dy),
+    ]
+
+
 def build_tech_honeycomb():
-    r_outer = 48
-    r_inner = 42
-    step_x = 104
-    row_ys = [118, 198, 278]
+    r_outer = 44
+    r_inner = 38.5
+    clusters_svg = []
 
-    hex_cells = []
-    for r_idx, row in enumerate(HONEYCOMB_ROWS):
-        n = len(row)
-        start_x = 450 - ((n - 1) * step_x) / 2
-        cy = row_ys[r_idx]
-        for c_idx, (name, dot_color) in enumerate(row):
-            cx = start_x + c_idx * step_x
-            delay = round(r_idx * 0.4 + c_idx * 0.22, 2)
-            p_out = hex_points(cx, cy, r_outer)
-            p_in = hex_points(cx, cy, r_inner)
-            font_sz = 10.5 if len(name) > 9 else 11.5
+    for c_idx, cluster in enumerate(DOMAIN_CLUSTERS):
+        cx0 = cluster["cx"]
+        cy0 = cluster["cy"]
+        accent = cluster["accent"]
+        items = cluster["items"]
+        offsets = cluster_offsets(len(items))
 
-            hex_cells.append(
+        # Domain Cluster Label Pill above cluster
+        label_y = cy0 - 114 if len(items) == 7 else cy0 - 80
+        label_w = max(168, len(cluster["title"]) * 8 + 26)
+        clusters_svg.append(
+            f'  <rect x="{cx0 - label_w/2:.1f}" y="{label_y}" width="{label_w}" height="24" rx="12" fill="#0A1324" stroke="{accent}" stroke-opacity="0.65" stroke-width="1.2"/>'
+            f'  <text x="{cx0}" y="{label_y + 16}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.4">{esc(cluster["title"])}</text>'
+        )
+
+        for i, ((name, logo_kind, color), (ox, oy)) in enumerate(zip(items, offsets)):
+            hx = cx0 + ox
+            hy = cy0 + oy
+            delay = round(c_idx * 0.45 + i * 0.2, 2)
+            p_out = hex_points(hx, hy, r_outer)
+            p_in = hex_points(hx, hy, r_inner)
+            font_sz = 9.5 if len(name) > 9 else 10.5
+            logo_svg = render_tech_logo(logo_kind, hx, hy - 10, color)
+
+            clusters_svg.append(
                 f"""  <g>
-    <polygon points="{p_out}" fill="#0A1324" stroke="#334155" stroke-width="1.8">
-      <animate attributeName="stroke" values="#24344D;#FFFFFF;#38BDF8;#E879F9;#24344D" keyTimes="0;0.2;0.38;0.54;1" dur="4.2s" begin="{delay}s" repeatCount="indefinite"/>
+    <polygon points="{p_out}" fill="#091222" stroke="#283A56" stroke-width="1.7">
+      <animate attributeName="stroke" values="#24344D;#FFFFFF;{accent};#24344D" keyTimes="0;0.22;0.48;1" dur="4.4s" begin="{delay}s" repeatCount="indefinite"/>
     </polygon>
-    <polygon points="{p_in}" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="0.9"/>
-    <circle cx="{cx:.1f}" cy="{cy - 12:.1f}" r="5" fill="{dot_color}">
-      <animate attributeName="r" values="4.5;6.2;4.5" dur="4.2s" begin="{delay}s" repeatCount="indefinite"/>
-    </circle>
-    <text x="{cx:.1f}" y="{cy + 12:.1f}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, 'Fira Code', monospace" font-size="{font_sz}" font-weight="700">{esc(name)}</text>
+    <polygon points="{p_in}" fill="url(#hexCrystal)" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="0.9"/>
+    {logo_svg}
+    <text x="{hx:.1f}" y="{hy + 17:.1f}" text-anchor="middle" fill="{WHITE}" font-family="Consolas, 'Fira Code', monospace" font-size="{font_sz}" font-weight="700">{esc(name)}</text>
   </g>"""
             )
 
-    svg = f"""<svg width="900" height="350" viewBox="0 0 900 350" xmlns="http://www.w3.org/2000/svg">
+    svg = f"""<svg width="900" height="538" viewBox="0 0 900 538" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="hexBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#060B17"/>
@@ -677,47 +846,46 @@ def build_tech_honeycomb():
       <stop offset="100%" stop-color="#070D19"/>
     </linearGradient>
     <linearGradient id="hexRim" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.8"/>
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85"/>
       <stop offset="50%" stop-color="#7DD3FC" stop-opacity="0.95"/>
-      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#E879F9" stop-opacity="0.85"/>
     </linearGradient>
     <clipPath id="hexChamfer">
-      <polygon points="22,3 878,3 897,22 897,328 878,347 22,347 3,328 3,22"/>
+      <polygon points="22,3 878,3 897,22 897,516 878,535 22,535 3,516 3,22"/>
     </clipPath>
   </defs>
 
   <g clip-path="url(#hexChamfer)">
-    <rect width="900" height="350" fill="url(#hexBg)"/>
-    <!-- Corner Crystal Facets -->
+    <rect width="900" height="538" fill="url(#hexBg)"/>
     <polygon points="0,0 130,0 55,65 0,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
     <polygon points="900,0 770,0 845,65 900,95" fill="#E0F2FE" fill-opacity="0.06" stroke="#BAE6FD" stroke-opacity="0.16"/>
 
-    <!-- Circuit Traces -->
-    <path d="M 34 118 L 118 118 L 136 136" fill="none" stroke="{DIAMOND}" stroke-opacity="0.35" stroke-width="1.3"/>
-    <path d="M 34 278 L 118 278 L 136 260" fill="none" stroke="{DIAMOND}" stroke-opacity="0.35" stroke-width="1.3"/>
-    <path d="M 866 118 L 782 118 L 764 136" fill="none" stroke="{DIAMOND}" stroke-opacity="0.35" stroke-width="1.3"/>
-    <path d="M 866 278 L 782 278 L 764 260" fill="none" stroke="{DIAMOND}" stroke-opacity="0.35" stroke-width="1.3"/>
+    <!-- Subtle Connector Traces Between Domain Clusters -->
+    <line x1="370" y1="168" x2="530" y2="168" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
+    <line x1="235" y1="278" x2="165" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
+    <line x1="450" y1="240" x2="450" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
+    <line x1="665" y1="260" x2="735" y2="328" stroke="#BAE6FD" stroke-opacity="0.2" stroke-dasharray="4,5"/>
 
-    <!-- Header -->
-    <text x="450" y="39" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="19.5" font-weight="900" letter-spacing="3.5">TECH STACK MATRIX</text>
-    <line x1="275" y1="51" x2="625" y2="51" stroke="url(#hexRim)" stroke-width="1.8"/>
+    <!-- Main Section Header -->
+    <text x="450" y="38" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="20" font-weight="900" letter-spacing="3.5">TECH STACK BY DOMAIN</text>
+    <line x1="265" y1="50" x2="635" y2="50" stroke="url(#hexRim)" stroke-width="1.8"/>
 
-    {diamond_flare(72, 54, 8.5, "2.8s", "0.2s")}
-    {diamond_flare(828, 54, 8.5, "3.2s", "0.9s")}
-    {diamond_flare(74, 310, 7, "3.4s", "0.6s", "#BAE6FD")}
-    {diamond_flare(826, 310, 7, "2.9s", "1.3s", "#F5D0FE")}
+    {diamond_flare(68, 48, 8.5, "2.8s", "0.2s")}
+    {diamond_flare(832, 48, 8.5, "3.2s", "0.9s")}
+    {diamond_flare(68, 502, 7, "3.4s", "0.6s", "#BAE6FD")}
+    {diamond_flare(832, 502, 7, "2.9s", "1.3s", "#F5D0FE")}
 
-    <!-- Diamond Honeycomb Cells -->
-{''.join(hex_cells)}
+    <!-- 5 Domain Honeycomb Clusters -->
+{''.join(clusters_svg)}
   </g>
 
-  <polygon points="22,3 878,3 897,22 897,328 878,347 22,347 3,328 3,22" fill="none" stroke="url(#hexRim)" stroke-opacity="0.65" stroke-width="1.6"/>
+  <polygon points="22,3 878,3 897,22 897,516 878,535 22,535 3,516 3,22" fill="none" stroke="url(#hexRim)" stroke-opacity="0.65" stroke-width="1.6"/>
 </svg>"""
     (ASSETS_DIR / "tech-stack.svg").write_text(svg, encoding="utf-8")
 
 
 # ==========================================
-# 8. GITHUB STATS + PRISMATIC DIAMOND FUT CARD (CARTOON AVATAR)
+# 8. GITHUB STATS + DIAMOND FUT CARD (CARTOON AVATAR)
 # ==========================================
 def build_stats_dashboard(stats):
     cartoon_uri = load_image_data_uri(
@@ -814,35 +982,28 @@ def build_stats_dashboard(stats):
   <g clip-path="url(#dashChamfer)">
     <rect width="900" height="346" fill="{BG}"/>
 
-    <!-- LEFT: PRISMATIC DIAMOND FUT PLAYER CARD -->
     <g clip-path="url(#shieldClip)">
       <path d="{shield_path}" fill="url(#shieldBg)"/>
-      <!-- Cut-Diamond Facet Geometry Inside Shield -->
       <polygon points="134,20 238,118 134,218 30,118" fill="#FFFFFF" fill-opacity="0.065" stroke="#BAE6FD" stroke-opacity="0.18"/>
       <polygon points="134,118 238,218 134,324 30,218" fill="#38BDF8" fill-opacity="0.055"/>
       <polygon points="30,44 134,20 134,118" fill="#FFFFFF" fill-opacity="0.07"/>
 
-      <!-- Rating, Role & Flag -->
       <text x="69" y="84" text-anchor="middle" fill="url(#shieldBorder)" font-family="'Segoe UI', system-ui, sans-serif" font-size="35" font-weight="900">92</text>
       <text x="69" y="103" text-anchor="middle" fill="{WHITE}" font-family="Consolas, monospace" font-size="11.5" font-weight="800">AI/SDE</text>
       <line x1="46" y1="113" x2="92" y2="113" stroke="#FFFFFF" stroke-opacity="0.45"/>
 
-      <!-- Indian Flag -->
       <rect x="52" y="122" width="34" height="6.5" rx="1" fill="#FF9933"/>
       <rect x="52" y="128.5" width="34" height="6.5" fill="#FFFFFF"/>
       <rect x="52" y="135" width="34" height="6.5" rx="1" fill="#138808"/>
       <circle cx="69" cy="131.7" r="2.2" fill="#1D4ED8"/>
 
-      <!-- Cartoon Avatar Frame -->
       <rect x="106" y="46" width="118" height="124" rx="15" fill="#080D18" stroke="url(#shieldBorder)" stroke-width="2"/>
       {cartoon_layer}
 
-      <!-- Nameplate -->
       <line x1="44" y1="181" x2="224" y2="181" stroke="url(#shieldBorder)" stroke-opacity="0.8"/>
       <text x="134" y="203" text-anchor="middle" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="900" letter-spacing="2.2">{esc(CARD_NAME)}</text>
       <line x1="44" y1="213" x2="224" y2="213" stroke="url(#shieldBorder)" stroke-opacity="0.6"/>
 
-      <!-- 6 Developer Attributes -->
       <line x1="134" y1="222" x2="134" y2="294" stroke="#FFFFFF" stroke-opacity="0.3"/>
 
       <text x="64" y="238" fill="{WHITE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">94</text>
@@ -858,9 +1019,8 @@ def build_stats_dashboard(stats):
       <text x="64" y="288" fill="{PRISM_VIOLET}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">89</text>
       <text x="88" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">SQL</text>
       <text x="148" y="288" fill="{LIVE}" font-family="Consolas, monospace" font-size="13.5" font-weight="900">95</text>
-      <text x="172" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">SHP</text>
+      <text x="172" y="288" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="12" font-weight="700">DSA</text>
 
-      <!-- Holographic Diamond Glint Sweep Over Card -->
       <polygon points="-90,18 -5,18 -80,332 -165,332" fill="url(#cardSheen)">
         <animateTransform attributeName="transform" type="translate" values="0,0; 450,0" dur="3.6s" repeatCount="indefinite"/>
       </polygon>
@@ -869,7 +1029,6 @@ def build_stats_dashboard(stats):
     {diamond_flare(226, 42, 9.5, "2.5s", "0.2s")}
     {diamond_flare(40, 260, 8, "3.1s", "1.1s", "#BAE6FD")}
 
-    <!-- TOP-MIDDLE: LIVE GITHUB STATS -->
     <rect x="264" y="22" width="298" height="148" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
     <text x="282" y="48" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">GITHUB STATS</text>
 
@@ -889,12 +1048,10 @@ def build_stats_dashboard(stats):
     <text x="430" y="133" fill="{MUTED}" font-family="Consolas, monospace" font-size="10">FOLLOWERS</text>
     <text x="430" y="151" fill="{LIVE}" font-family="'Segoe UI', sans-serif" font-size="17" font-weight="900">{stats['followers']}</text>
 
-    <!-- TOP-RIGHT: TOP LANGUAGES -->
     <rect x="578" y="22" width="298" height="148" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
     <text x="596" y="48" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">TOP LANGUAGES</text>
     {''.join(lang_bars)}
 
-    <!-- BOTTOM-RIGHT: DIAMOND ACTIVITY PULSE -->
     <rect x="264" y="184" width="612" height="138" rx="14" fill="{CARD_BG}" stroke="#BAE6FD" stroke-opacity="0.32"/>
     <text x="284" y="210" fill="{WHITE}" font-family="'Segoe UI', system-ui, sans-serif" font-size="13.5" font-weight="900" letter-spacing="1.6">ACTIVITY PULSE</text>
     <text x="856" y="210" text-anchor="end" fill="{DIAMOND}" font-family="Consolas, monospace" font-size="10">Auto-Synced Daily</text>
@@ -914,7 +1071,7 @@ def build_stats_dashboard(stats):
 
 
 # ==========================================
-# 9. FOOTER — DAILY DIAMOND QUOTE
+# 9. FOOTER — DAILY QUOTE
 # ==========================================
 def build_footer():
     day_idx = datetime.date.today().timetuple().tm_yday % len(QUOTES)
@@ -941,8 +1098,9 @@ if __name__ == "__main__":
     stats = get_github_stats()
     build_hero()
     build_about()
+    build_projects_header()
     build_project_cards()
     build_tech_honeycomb()
     build_stats_dashboard(stats)
     build_footer()
-    print("✓ Prismatic Diamond animated SVGs generated inside /assets!")
+    print("✓ Clean Prismatic Diamond SVGs with 5 Domain Clusters generated!")
