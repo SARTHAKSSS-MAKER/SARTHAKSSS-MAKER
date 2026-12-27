@@ -8,8 +8,8 @@
   </defs>
   <polygon points="18,3 882,3 897,18 897,96 882,111 18,111 3,96 3,18" fill="#101013" fill-opacity="0.68" stroke="url(#fRim)" stroke-opacity="0.65" stroke-width="1.5"/>
   <line x1="160" y1="18" x2="740" y2="18" stroke="url(#fRim)" stroke-width="1.4"/>
-  <text x="450" y="57" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Georgia, serif" font-size="16" font-style="italic">“Talk is cheap. Show me the deployed link.”</text>
-  <text x="450" y="84" text-anchor="middle" fill="#E4E4E7" font-family="Consolas, monospace" font-size="12" font-weight="700">— Builder&#x27;s Code</text>
+  <text x="450" y="57" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', Georgia, serif" font-size="16" font-style="italic">“Simplicity is the soul of efficiency.”</text>
+  <text x="450" y="84" text-anchor="middle" fill="#E4E4E7" font-family="Consolas, monospace" font-size="12" font-weight="700">— Austin Freeman</text>
   <g opacity="0.9"><circle cx="72" cy="57" r="2.3" fill="#FFFFFF" opacity="0.28"/><polygon points="69.075,54.075 72,55.83 74.925,54.075 73.17,57 74.925,59.925 72,58.17 69.075,59.925 70.83,57" fill="#E4E4E7" opacity="0.5"/><polygon points="72,50.5 73.17,55.83 78.5,57 73.17,58.17 72,63.5 70.83,58.17 65.5,57 70.83,55.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="0.4s" repeatCount="indefinite"/></g>
   <g opacity="0.9"><circle cx="828" cy="57" r="2.3" fill="#FFFFFF" opacity="0.28"/><polygon points="825.075,54.075 828,55.83 830.925,54.075 829.17,57 830.925,59.925 828,58.17 825.075,59.925 826.83,57" fill="#E4E4E7" opacity="0.5"/><polygon points="828,50.5 829.17,55.83 834.5,57 829.17,58.17 828,63.5 826.83,58.17 821.5,57 826.83,55.83" fill="#FFFFFF"/><animate attributeName="opacity" values="0.15;1;0.15" dur="3.0s" begin="1.4s" repeatCount="indefinite"/></g>
 </svg>
